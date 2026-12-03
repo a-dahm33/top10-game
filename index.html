@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>توب 10 (Top 10)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a prime-time Arabic quiz show — confident, warm, celebratory.
+   IDEA: the studio answer wall: ten gold-framed flip panels under moving stage light.
+   PICTURE: the 10-panel board itself, lit by sweeping spotlights; the emblem on the home screen.
+   COLOUR and TYPE: royal blue stage, metallic gold frames, signal red strikes; Tajawal 900 for numbers and titles.
+   LAYOUT: plaque → HUD (players, strikes, clock) → board → answer bar; stacks cleanly on phones. */
+:root{color-scheme:dark;--bg:#040b2e;--panel:#0a1d6b;--panel2:#071450;--ink:#f3f6ff;--mute:#aebbe9;--gold:#f3c552;--gold2:#ffe7a0;--red:#ff3550;--green:#3ee08f;--p2:#5ad1ff;
+--goldGrad:linear-gradient(135deg,#7a5410 0%,#f7d77a 26%,#b8862b 48%,#fff0b8 70%,#94690f 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+/* studio backdrop */
+.studio{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 85% at 50% 115%,#2147d0 0%,#0c2385 33%,#061553 58%,#030a2a 100%)}
+.beam{position:absolute;top:-25vh;width:46vmax;height:150vh;background:linear-gradient(to bottom,rgba(170,200,255,.26),rgba(170,200,255,0) 72%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);transform-origin:50% 0;filter:blur(6px);mix-blend-mode:screen;animation:sway 10s ease-in-out infinite alternate}
+.b1{left:-12vmax;--a:-22deg}.b2{right:-12vmax;--a:22deg;animation-delay:-4s}
+.b3{left:calc(50% - 23vmax);--a:0deg;animation-duration:14s;background:linear-gradient(to bottom,rgba(255,215,130,.18),rgba(255,215,130,0) 65%)}
+@keyframes sway{from{transform:rotate(calc(var(--a) - 9deg))}to{transform:rotate(calc(var(--a) + 9deg))}}
+.floor{position:absolute;left:50%;bottom:-38vh;width:170vmax;height:62vh;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(110,150,255,.35),rgba(40,80,220,.08) 70%,transparent);box-shadow:0 -2px 0 rgba(243,197,82,.25),0 -30px 80px rgba(80,120,255,.25)}
+.sparks{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#fff6 50%,transparent),radial-gradient(2px 2px at 64% 34%,#ffe7a088 50%,transparent),radial-gradient(1.5px 1.5px at 30% 42%,#fff5 50%,transparent),radial-gradient(2px 2px at 88% 52%,#ffe7a077 50%,transparent),radial-gradient(1.5px 1.5px at 6% 66%,#fff6 50%,transparent);animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.4}to{opacity:1}}
+/* top bar */
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px max(4vw,14px);background:linear-gradient(to bottom,rgba(3,10,42,.92),rgba(3,10,42,.55));backdrop-filter:blur(6px)}
+.logo{display:flex;align-items:baseline;gap:6px;background:none;border:0;cursor:pointer;padding:4px 2px;font-weight:900;font-size:22px}
+.logo b{font-size:28px;background:var(--goldGrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.topinfo{flex:1;color:var(--mute);font-size:14px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:2px solid transparent;background:linear-gradient(#0c2280,#071552) padding-box,var(--goldGrad) border-box}
+.icon svg{width:22px;height:22px}
+main{max-width:1080px;margin:0 auto;padding:8px max(4vw,14px) 48px}
+.screen{display:none}.screen.on{display:block;animation:enter .45s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.frame{border:2px solid transparent;border-radius:18px;background:linear-gradient(180deg,#0d2582,#071551) padding-box,var(--goldGrad) border-box;box-shadow:0 18px 50px rgba(0,0,20,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;cursor:pointer;font-weight:800;font-size:17px;color:#2a1900;background:var(--goldGrad);box-shadow:0 6px 18px rgba(243,197,82,.28),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .12s,filter .2s;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
+.btn.ghost{color:var(--ink);border:2px solid transparent;background:linear-gradient(#0f2a90,#0a1d6b) padding-box,var(--goldGrad) border-box;box-shadow:none}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.btn.big{min-height:58px;font-size:20px;padding:0 42px}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,4vw,48px);align-items:center;padding:clamp(12px,3vw,32px) 0}
+.emblem{width:100%;max-width:380px;justify-self:center;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+.emblem .bulb{animation:bulb 1.6s ease-in-out infinite}
+@keyframes bulb{0%,100%{opacity:.35}50%{opacity:1}}
+.hero h1{font-size:clamp(40px,7vw,64px);font-weight:900}
+.hero h1 em{font-style:normal;background:var(--goldGrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--mute);font-size:17px;margin:10px 0 18px;max-width:46ch}
+.modes{display:grid;gap:12px}
+.mode{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;align-items:center;text-align:start;padding:14px 16px;cursor:pointer;color:var(--ink);transition:transform .15s,box-shadow .2s}
+.mode:hover{transform:translateY(-2px);box-shadow:0 18px 50px rgba(0,0,20,.55),0 0 0 3px rgba(243,197,82,.25)}
+.mode svg{grid-row:span 2;width:56px;height:56px}
+.mode b{font-size:20px;font-weight:800}.mode span{color:var(--mute);font-size:15px;line-height:1.35}
+.stats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;color:var(--mute);font-size:14px}
+.stats b{color:var(--gold2);font-size:17px}
+/* panels & forms */
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:10px 0 16px}
+.sec-head h2{font-size:clamp(28px,4vw,38px);font-weight:900}.sec-head p{color:var(--mute);margin:0}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.panel{padding:18px}
+.panel h3{font-size:20px;font-weight:800;color:var(--gold2);margin-bottom:12px}
+.fld{display:grid;gap:6px;margin-bottom:12px}.fld>span{font-size:14px;color:var(--mute)}
+input[type=text],select{width:100%;min-height:48px;padding:0 14px;font-size:16px;border-radius:12px;border:2px solid #3352c9;background:#06134a;color:var(--ink)}
+input[type=text]:focus,select:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(243,197,82,.3)}
+input:disabled{opacity:.7}
+select{appearance:none;-webkit-appearance:none;padding-left:40px;cursor:pointer;background:#06134a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23f3c552' stroke-width='2.2' fill='none'/%3E%3C/svg%3E") no-repeat left 14px center}
+.tog{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;margin-bottom:8px}
+.tog input{width:22px;height:22px;accent-color:var(--gold);flex:none}
+.rules{color:var(--mute);font-size:14px;line-height:1.6;margin:8px 0 0;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.2)}
+.stepper{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.stepper button{width:44px;height:44px;border-radius:50%;font-size:24px;font-weight:900;cursor:pointer;border:0;background:var(--goldGrad);color:#2a1900}
+.stepper output{min-width:44px;text-align:center;font-size:30px;font-weight:900}
+.rrows{display:grid;gap:8px;margin-bottom:12px}
+.rrow{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:10px}
+.rrow span{font-weight:700;font-size:15px;color:var(--gold2)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.avail{font-size:13px;color:var(--mute)}
+.err{color:#ff9aa8;font-weight:700;min-height:1.4em;margin:8px 0 0;font-size:14px}
+.cta{display:flex;justify-content:center;margin-top:20px}
+/* lobby */
+.code{font-size:clamp(40px,9vw,60px);font-weight:900;letter-spacing:.18em;direction:ltr;text-align:center;padding:10px;border-radius:14px;background:#030b35;border:2px dashed var(--gold);margin:6px 0 10px;color:var(--gold2)}
+.status{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:15px;margin:10px 0 0;min-height:1.6em}
+.dot{width:10px;height:10px;border-radius:50%;background:#7d8bc4;flex:none}.dot.ok{background:var(--green);box-shadow:0 0 10px var(--green)}.dot.wait{background:var(--gold);animation:twinkle .8s infinite alternate}
+#joinCode{direction:ltr;text-align:center;letter-spacing:.3em;font-weight:800;text-transform:uppercase}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+/* game */
+.plaque{position:relative;padding:14px 18px 12px;text-align:center;margin-bottom:12px}
+.chip{display:inline-block;padding:3px 12px;border-radius:999px;font-size:14px;font-weight:800;color:#2a1900;background:var(--goldGrad)}
+.plaque h2{font-size:clamp(20px,3.2vw,30px);font-weight:900;margin:8px 0 2px}
+.plaque p{margin:0;color:var(--mute);font-size:14px}
+.rnd{position:absolute;top:12px;inset-inline-start:14px;font-size:14px;font-weight:800;color:var(--gold2)}
+.hud{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;margin-bottom:10px}
+.players{display:flex;gap:8px}
+.pl{flex:1;padding:8px 12px;border-radius:14px;background:rgba(3,11,53,.75);border:2px solid #2a44b0;transition:border-color .3s,box-shadow .3s}
+.pl .nm{display:block;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .nm em{font-style:normal;color:var(--mute);font-weight:500;font-size:13px}
+.pl .sc{font-size:26px;font-weight:900;line-height:1.1;color:var(--gold2);font-variant-numeric:tabular-nums}
+.pl small{display:block;color:var(--mute);font-size:13px}
+.pl.p2 .sc{color:var(--p2)}
+.pl.act{border-color:var(--gold);box-shadow:0 0 0 3px rgba(243,197,82,.25),0 0 24px rgba(243,197,82,.35)}
+.pl.p2.act{border-color:var(--p2);box-shadow:0 0 0 3px rgba(90,209,255,.25),0 0 24px rgba(90,209,255,.35)}
+.xs{display:flex;gap:6px}
+.x{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-weight:900;font-size:22px;color:rgba(255,255,255,.16);border:2px solid rgba(255,80,100,.28);background:rgba(0,0,0,.3)}
+.x.on{color:#fff;background:radial-gradient(circle at 50% 40%,#ff6b7e,#c3001f);border-color:#ff8a98;box-shadow:0 0 18px 4px rgba(255,40,70,.6);animation:xin .45s ease-out}
+@keyframes xin{0%{transform:scale(1.9) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+.timer{position:relative;width:64px;height:64px;display:grid;place-items:center}
+.timer svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.timer circle{fill:none;stroke-width:4}.timer .trk{stroke:rgba(255,255,255,.12)}
+.timer .arc{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:119.4;transition:stroke-dashoffset 1s linear,stroke .3s}
+.timer b{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.timer small{position:absolute;bottom:-16px;font-size:11px;color:var(--mute);white-space:nowrap}
+.timer.low .arc{stroke:var(--red)}.timer.low b{color:#ff8a98;animation:pulse .5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.15)}}
+.turn{text-align:center;font-weight:800;font-size:17px;min-height:30px;margin:14px 0 8px}
+.turn b{color:var(--gold2)}.turn.p2 b{color:var(--p2)}
+.turn.flash{animation:turnf .7s ease-out}
+@keyframes turnf{0%{transform:scale(1.25);opacity:.3}100%{transform:none;opacity:1}}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:10px 14px;perspective:1100px}
+.board.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.card{position:relative;height:62px}
+.inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.75,.25,1.15)}
+.card.open .inner{transform:rotateX(180deg)}
+.face{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:0 10px;border-radius:13px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid transparent;overflow:hidden}
+.front{background:linear-gradient(180deg,#1a43c8,#0a2079) padding-box,var(--goldGrad) border-box;box-shadow:inset 0 2px 0 rgba(255,255,255,.14)}
+.back{transform:rotateX(180deg);color:#2a1900;background:linear-gradient(180deg,#fff0bd,#e7b445) padding-box,var(--goldGrad) border-box}
+.back::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(120%)}
+.card.flash .back::before{animation:shine 1s .45s ease-out}
+@keyframes shine{to{transform:translateX(-120%)}}
+.card.missed .back{color:#dfe4ff;background:linear-gradient(180deg,#323a72,#1d2350) padding-box,linear-gradient(135deg,#5b4b7a,#9a86b8) border-box}
+.card.missed .num{filter:grayscale(.8) brightness(.8)}
+.num{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;color:#241500;background:var(--goldGrad);box-shadow:inset 0 2px 3px rgba(255,255,255,.55),0 2px 6px rgba(0,0,0,.4)}
+.q{flex:1;font-weight:800;font-size:15px;color:rgba(255,255,255,.35);letter-spacing:.04em}
+.q.h{color:var(--gold2);letter-spacing:0}
+.ans{flex:1;font-weight:800;font-size:clamp(14px,2vw,18px);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pts{flex:none;font-style:normal;font-weight:800;font-size:13px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.28);color:var(--gold2);white-space:nowrap}
+.back .pts{background:rgba(60,35,0,.15);color:#4a2e00}
+.who{position:absolute;bottom:3px;inset-inline-end:12px;font-size:11px;font-weight:800;color:#6b4300}
+.who.p2{color:#035b8a}
+.card.flash::after{content:"";position:absolute;inset:-5px;border-radius:17px;pointer-events:none;animation:glow 1.3s ease-out forwards}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(255,231,160,0)}30%{box-shadow:0 0 0 3px #ffe7a0,0 0 42px 12px rgba(255,210,110,.85)}100%{box-shadow:0 0 0 0 rgba(255,231,160,0)}}
+.card.ping{animation:ping .5s 2}
+@keyframes ping{50%{transform:scale(1.04);filter:brightness(1.3)}}
+.guess{display:flex;gap:10px;margin-top:16px}
+.guess input{flex:1;min-height:54px;font-size:18px;font-weight:700}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.netb{margin-inline-start:auto;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+/* overlays */
+.overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(2,6,30,.72);backdrop-filter:blur(3px);animation:fade .45s both}
+.overlay.late{animation-delay:1.5s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{width:min(520px,100%);padding:22px;text-align:center;animation:rise .5s both;animation-delay:inherit}
+@keyframes rise{from{transform:translateY(24px) scale(.96)}to{transform:none}}
+.sheet h2{font-size:clamp(26px,4vw,34px);font-weight:900}
+.sheet .why{color:var(--gold2);font-weight:700;margin:8px 0 14px}
+.sumrows{display:grid;gap:8px;margin-bottom:14px}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:10px 14px;border-radius:12px;background:rgba(0,0,0,.25);text-align:start}
+.sr b{font-size:17px}.sr .rp{color:var(--green);font-weight:800;white-space:nowrap}.sr .tt{font-size:22px;font-weight:900;color:var(--gold2);font-variant-numeric:tabular-nums}
+.sheet .row{justify-content:center}
+.overlay.min{inset:auto 0 0 0;background:none;backdrop-filter:none;padding:10px;pointer-events:none}
+.overlay.min .sheet{pointer-events:auto;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(700px,100%)}
+.overlay.min .sheet>*:not(.minbar){display:none}
+.minbar{display:none}.overlay.min .minbar{display:contents}
+.toast{position:fixed;top:72px;left:50%;z-index:40;transform:translate(-50%,-20px);opacity:0;pointer-events:none;padding:10px 20px;border-radius:999px;font-weight:800;font-size:17px;background:#0b1f78;border:2px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .3s,opacity .3s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.ok{border-color:var(--green)}.toast.bad{border-color:var(--red);background:#4a0718}.toast.warn{border-color:var(--gold2);background:#3b2a05}
+/* final */
+.finalCard{padding:clamp(18px,3vw,32px);text-align:center;position:relative;overflow:hidden}
+.kicker{color:var(--gold2);font-weight:800;margin:0 0 6px}
+.finalCard h2{font-size:clamp(32px,6vw,52px);font-weight:900}
+.finalCard .sub{color:var(--mute);margin:8px 0 18px;font-size:17px}
+.podium{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-bottom:18px}
+.pod{min-width:150px;padding:12px 18px;border-radius:16px;background:rgba(0,0,0,.28);border:2px solid #2a44b0}
+.pod.win{border-color:var(--gold);box-shadow:0 0 30px rgba(243,197,82,.4)}
+.pod b{display:block;font-size:34px;font-weight:900;color:var(--gold2);font-variant-numeric:tabular-nums}
+.pod span{font-weight:700}.pod small{display:block;color:var(--mute)}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:18px}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid rgba(243,197,82,.2);text-align:start}
+.tbl th{color:var(--gold2);font-weight:800}
+.tbl td.n,.tbl th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tfoot td{font-weight:900;font-size:17px;color:var(--gold2);border-bottom:0}
+.finalCard .row{justify-content:center}
+.conf{position:absolute;top:-20px;width:9px;height:16px;background:var(--goldGrad);border-radius:2px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+.howto{margin-top:22px;padding:14px 18px}
+.howto summary{cursor:pointer;font-weight:800;color:var(--gold2);min-height:32px}
+.howto ul{margin:8px 0 0;padding-inline-start:20px;color:var(--mute);font-size:15px}
+@media (max-width:760px){
+ .hero{grid-template-columns:minmax(0,1fr)}.emblem{max-width:230px}
+ .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+ .hud{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"p p" "x t"}
+ .players{grid-area:p}.xs{grid-area:x}.timer{grid-area:t}
+ .x{width:32px;height:32px;font-size:18px}
+ .board{gap:8px}
+ .card{height:52px}
+ .face{padding:0 6px;gap:6px;border-radius:10px}
+ .num{width:30px;height:30px;font-size:15px}
+ .pts{font-size:11px;padding:1px 5px}
+ .ans{font-size:13px}.q{font-size:13px}
+ .who{font-size:9px;bottom:1px}
+ .guess .btn{padding:0 16px}
+ .rrow{grid-template-columns:76px minmax(0,1fr)}
+ .tbl{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="studio" aria-hidden="true"><i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i><i class="floor"></i><i class="sparks"></i></div>
+<header class="top">
+  <button class="logo" id="homeBtn" aria-label="العودة إلى الرئيسية"><span>توب</span><b>10</b></button>
+  <div class="topinfo" id="topInfo"></div>
+  <button class="icon" id="sndBtn" aria-label="كتم الصوت" aria-pressed="false"></button>
+</header>
+<main>
+<section id="home" class="screen on">
+  <div class="hero">
+    <svg class="emblem" viewBox="0 0 240 240" role="img" aria-label="شعار توب 10">
+      <defs>
+        <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5410"/><stop offset=".28" stop-color="#f7d77a"/><stop offset=".5" stop-color="#b8862b"/><stop offset=".72" stop-color="#fff0b8"/><stop offset="1" stop-color="#94690f"/></linearGradient>
+        <radialGradient id="disc" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#2a56e6"/><stop offset=".6" stop-color="#0d2584"/><stop offset="1" stop-color="#050f45"/></radialGradient>
+        <radialGradient id="bl"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffe7a0"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="120" cy="120" r="112" fill="url(#gg)"/>
+      <circle cx="120" cy="120" r="102" fill="url(#disc)"/>
+      <circle cx="120" cy="120" r="84" fill="none" stroke="url(#gg)" stroke-width="2" opacity=".6"/>
+      <g id="bulbs"></g>
+      <text x="120" y="84" text-anchor="middle" font-family="Tajawal" font-weight="900" font-size="26" fill="#ffe7a0" letter-spacing="6">TOP</text>
+      <text x="120" y="168" text-anchor="middle" font-family="Tajawal" font-weight="900" font-size="96" fill="url(#gg)" stroke="#5a3a05" stroke-width="1.5">10</text>
+      <text x="120" y="196" text-anchor="middle" font-family="Tajawal" font-weight="800" font-size="20" fill="#fff">توب</text>
+    </svg>
+    <div>
+      <h1>مسابقة <em>توب 10</em></h1>
+      <p class="lead">عشر إجابات مخفية خلف لوحات ذهبية، خمسة أخطاء فقط، وعقارب الساعة لا تنتظر. اختر طريقة اللعب:</p>
+      <div class="modes">
+        <button class="mode frame" data-mode="solo"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#061553" stroke="#f3c552" stroke-width="2"/><circle cx="28" cy="22" r="8" fill="#f3c552"/><path d="M14 44c2-9 8-13 14-13s12 4 14 13" fill="#f3c552"/></svg><b>فردي</b><span>اكشف القائمة وحدك ضد الوقت والأخطاء الخمسة، مع تلميحين في كل جولة.</span></button>
+        <button class="mode frame" data-mode="local"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#061553" stroke="#f3c552" stroke-width="2"/><circle cx="20" cy="23" r="6.5" fill="#f3c552"/><path d="M9 42c1.5-7 6-10.5 11-10.5s9.5 3.5 11 10.5" fill="#f3c552"/><circle cx="36" cy="23" r="6.5" fill="#5ad1ff"/><path d="M25 42c1.5-7 6-10.5 11-10.5s9.5 3.5 11 10.5" fill="#5ad1ff"/></svg><b>ثنائي على نفس الجهاز</b><span>تناوبا على جهاز واحد: أدوار متبادلة، مؤقت لكل دور، وأخطاء مشتركة.</span></button>
+        <button class="mode frame" data-mode="online"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#061553" stroke="#f3c552" stroke-width="2"/><circle cx="28" cy="28" r="15" fill="none" stroke="#5ad1ff" stroke-width="2.5"/><path d="M13 28h30M28 13c-6 8-6 22 0 30M28 13c6 8 6 22 0 30" fill="none" stroke="#5ad1ff" stroke-width="2"/><circle cx="43" cy="16" r="5" fill="#f3c552"/></svg><b>ثنائي أونلاين</b><span>أنشئ غرفة بكود قصير وشاركه مع صديقك، والحالة تتزامن فوراً.</span></button>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+  <details class="howto frame">
+    <summary>كيف تُلعب توب 10؟</summary>
+    <ul>
+      <li>لكل جولة قائمة مرتبة من 1 إلى 10. اكتب أي إجابة تظن أنها في القائمة.</li>
+      <li>نقاط المركز تتصاعد: المركز الأول 10 نقاط، والعاشر 100 نقطة.</li>
+      <li>خمسة أخطاء تُنهي الجولة. إعادة إجابة مكشوفة أو خاطئة سابقاً لا تُحتسب خطأ.</li>
+      <li>المحرك يقبل العربية والإنجليزية والأسماء الشائعة، ويتسامح مع التشكيل والهمزات و"ال" والأخطاء الإملائية البسيطة.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="setup" class="screen">
+  <div class="sec-head"><h2>إعداد المباراة</h2><p id="suMode"></p></div>
+  <div class="cols">
+    <div class="panel frame">
+      <h3>اللاعبون والوقت</h3>
+      <label class="fld" id="p1w"><span id="p1l">اسم اللاعب</span><input type="text" id="p1" maxlength="16" autocomplete="off"></label>
+      <label class="fld" id="p2w"><span>اسم اللاعب الثاني</span><input type="text" id="p2" maxlength="16" autocomplete="off"></label>
+      <label class="fld" id="rtw"><span>وقت الجولة</span><select id="rt"><option value="60">60 ثانية</option><option value="90">90 ثانية</option><option value="120">دقيقتان</option><option value="180">3 دقائق</option></select></label>
+      <label class="fld" id="ttw"><span>وقت كل دور</span><select id="tt"><option value="15">15 ثانية</option><option value="20">20 ثانية</option><option value="30">30 ثانية</option><option value="45">45 ثانية</option></select></label>
+      <label class="tog" id="kpw"><input type="checkbox" id="kp"><span>الإجابة الصحيحة تُبقي الدور مع نفس اللاعب</span></label>
+      <p class="rules" id="suRules"></p>
+    </div>
+    <div class="panel frame">
+      <h3>الجولات والتصنيفات</h3>
+      <div class="stepper"><button id="rMinus" aria-label="جولة أقل">−</button><output id="rCount">3</output><button id="rPlus" aria-label="جولة أكثر">+</button><span>جولات (1–10)</span></div>
+      <div class="rrows" id="rRows"></div>
+      <div class="row"><button class="btn ghost sm" id="rRand">تعبئة عشوائية</button><span class="avail" id="rAvail"></span></div>
+      <p class="err" id="rErr"></p>
+    </div>
+  </div>
+  <div class="cta"><button class="btn big" id="startBtn">ابدأ المباراة</button></div>
+</section>
+
+<section id="lobby" class="screen">
+  <div class="sec-head"><h2>ثنائي أونلاين</h2><p>غرفة خاصة بكود من 5 رموز</p></div>
+  <label class="fld" style="max-width:420px"><span>اسمك</span><input type="text" id="oName" maxlength="16" autocomplete="off"></label>
+  <div class="cols">
+    <div class="panel frame">
+      <h3>إنشاء غرفة</h3>
+      <p class="note" style="margin-top:0">أنشئ الغرفة ثم أرسل الكود لصديقك. أنت المضيف وتختار الجولات.</p>
+      <button class="btn" id="createBtn">إنشاء غرفة جديدة</button>
+      <div id="roomBox" hidden>
+        <div class="code" id="roomCode">-----</div>
+        <button class="btn ghost sm" id="copyBtn">نسخ الكود</button>
+      </div>
+      <p class="status" id="hostStatus"></p>
+    </div>
+    <div class="panel frame">
+      <h3>الانضمام لغرفة</h3>
+      <label class="fld"><span>كود الغرفة</span><input type="text" id="joinCode" maxlength="5" autocomplete="off" inputmode="latin" placeholder="ABCDE"></label>
+      <button class="btn" id="joinBtn">انضمام</button>
+      <p class="status" id="joinStatus"></p>
+    </div>
+  </div>
+  <p class="note">يتصل اللاعبان مباشرة عبر الإنترنت (WebRTC) عند توفره. إن تعذر ذلك تعمل الغرفة محلياً بين نوافذ أو تبويبات المتصفح نفسه على هذا الجهاز.</p>
+</section>
+
+<section id="game" class="screen">
+  <div class="plaque frame"><span class="rnd" id="gRound"></span><span class="chip" id="gCat"></span><h2 id="gTitle"></h2><p id="gNote"></p></div>
+  <div class="hud">
+    <div class="players" id="gPlayers"></div>
+    <div class="xs" id="gX" aria-label="الأخطاء"></div>
+    <div class="timer" id="gTimer"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="trk" cx="22" cy="22" r="19"/><circle class="arc" id="gArc" cx="22" cy="22" r="19"/></svg><b id="gTime">0</b><small id="gTimeL"></small></div>
+  </div>
+  <div class="turn" id="gTurn" aria-live="polite"></div>
+  <div class="board" id="board"></div>
+  <form class="guess" id="gForm" autocomplete="off">
+    <input type="text" id="gIn" placeholder="اكتب إجابتك..." enterkeyhint="send" aria-label="إجابتك" autocomplete="off" autocorrect="off" spellcheck="false">
+    <button class="btn" id="gSend">خمّن</button>
+  </form>
+  <div class="tools">
+    <button class="btn ghost sm" id="gHint" type="button">تلميح</button>
+    <button class="btn ghost sm" id="gGive" type="button">إنهاء الجولة</button>
+    <span class="netb" id="gNet"></span>
+  </div>
+</section>
+
+<section id="final" class="screen">
+  <div class="finalCard frame" id="fCard">
+    <p class="kicker">النتيجة النهائية</p>
+    <h2 id="fHead"></h2>
+    <p class="sub" id="fSub"></p>
+    <div class="podium" id="fPod"></div>
+    <div class="scroll"><table class="tbl" id="fTbl"></table></div>
+    <div class="row" id="fBtns"><button class="btn" id="fAgain">إعادة اللعب</button><button class="btn ghost" id="fEdit">تعديل الجولات</button><button class="btn ghost" id="fHome">الرئيسية</button></div>
+    <p class="note" id="fWait"></p>
+  </div>
+</section>
+</main>
+
+<div class="overlay" id="sum" hidden>
+  <div class="sheet frame">
+    <div class="minbar"><b id="sMinT"></b><button class="btn sm" id="sMax" type="button">عرض الملخص</button></div>
+    <p class="kicker" id="sKick"></p>
+    <h2 id="sHead"></h2>
+    <p class="why" id="sWhy"></p>
+    <div class="sumrows" id="sRows"></div>
+    <div class="row"><button class="btn" id="sNext" type="button">الجولة التالية</button><button class="btn ghost sm" id="sMin" type="button">عرض اللوحة</button></div>
+    <p class="note" id="sWait"></p>
+  </div>
+</div>
+<div class="overlay" id="leave" hidden>
+  <div class="sheet frame">
+    <h2>مغادرة المباراة؟</h2>
+    <p class="why">ستضيع نتيجة المباراة الحالية.</p>
+    <div class="row"><button class="btn" id="lYes" type="button">نعم، غادر</button><button class="btn ghost" id="lNo" type="button">متابعة اللعب</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ===== بنك القوائم: كل إجابة = "الاسم المعروض|مرادف|مرادف..." ونقاط المركز = رقمه × 10 ===== */
+const CATS={football:'كرة القدم',anime:'الأنمي',geo:'الجغرافيا',culture:'الثقافة العامة',games:'ألعاب الفيديو',cities:'دول ومدن',history:'التاريخ'};
+const CK=Object.keys(CATS);
+const BANK=[
+{id:'f1',c:'football',t:'مستضيفو أول 10 نسخ من كأس العالم',n:'بالترتيب الزمني من 1930 إلى 1974',a:['الأوروغواي|اوروجواي|الاورغواي|uruguay','إيطاليا|ايطاليا|italy|italia','فرنسا|france','البرازيل|brazil|brasil','سويسرا|switzerland','السويد|sweden','تشيلي|شيلي|chile','إنجلترا|انكلترا|england','المكسيك|mexico','ألمانيا الغربية|ألمانيا|المانيا|west germany|germany']},
+{id:'f2',c:'football',t:'مستضيفو كأس العالم من 1986 إلى 2022',n:'بالترتيب الزمني',a:['المكسيك|mexico','إيطاليا|ايطاليا|italy','الولايات المتحدة|أمريكا|امريكا|امريكيا|usa|us|united states|america','فرنسا|france','كوريا الجنوبية واليابان|كوريا واليابان|كوريا الجنوبية|كوريا|اليابان|korea|japan|south korea','ألمانيا|المانيا|germany','جنوب أفريقيا|جنوب افريقيا|south africa','البرازيل|brazil','روسيا|russia','قطر|qatar']},
+{id:'f3',c:'football',t:'المنتخبات المتوّجة بكأس أمم أوروبا',n:'حسب عدد الألقاب حتى يورو 2024، والتعادل حسب أسبقية التتويج',a:['إسبانيا|اسبانيا|spain','ألمانيا|المانيا|ألمانيا الغربية|germany','إيطاليا|ايطاليا|italy','فرنسا|france','الاتحاد السوفيتي|الاتحاد السوفييتي|السوفيت|روسيا|ussr|soviet union','تشيكوسلوفاكيا|التشيك|czechoslovakia|czech','هولندا|netherlands|holland','الدنمارك|الدنمارك|denmark','اليونان|greece','البرتغال|portugal']},
+{id:'f4',c:'football',t:'المنتخبات العربية حسب أول مشاركة في كأس العالم',n:'من الأقدم إلى الأحدث',a:['مصر|egypt','المغرب|morocco','تونس|tunisia','الكويت|kuwait','الجزائر|algeria','العراق|iraq','الإمارات|الامارات|uae|emirates','السعودية|المملكة العربية السعودية|saudi|saudi arabia','قطر|qatar','الأردن|الاردن|jordan']},
+{id:'f5',c:'football',t:'الفائزون بالكرة الذهبية (1990–1999)',n:'بالترتيب الزمني',a:['لوثار ماتيوس|ماتيوس|ماتيس|matthaus|matthaeus','جان بيير بابان|بابان|papin','ماركو فان باستن|فان باستن|باستن|van basten','روبرتو باجيو|باجيو|باجو|baggio','هريستو ستويتشكوف|ستويتشكوف|ستويشكوف|stoichkov','جورج ويا|ويا|weah','ماتياس زامر|زامر|سامر|sammer','رونالدو (الظاهرة)|رونالدو|رونالدو البرازيلي|الظاهرة|نازاريو|ronaldo|r9','زين الدين زيدان|زيدان|زيزو|zidane','ريفالدو|rivaldo']},
+{id:'f6',c:'football',t:'الفائزون بالكرة الذهبية (2000–2009)',n:'بالترتيب الزمني',a:['لويس فيغو|فيغو|فيجو|figo','مايكل أوين|اوين|owen','رونالدو (الظاهرة)|رونالدو|رونالدو البرازيلي|الظاهرة|نازاريو|ronaldo|r9','بافل نيدفيد|نيدفيد|نيدفد|nedved','أندريه شيفتشينكو|شيفتشينكو|شفشينكو|شيفشنكو|shevchenko','رونالدينيو|رونالدينهو|ronaldinho','فابيو كانافارو|كانافارو|cannavaro','كاكا|kaka','كريستيانو رونالدو|كريستيانو|رونالدو|رونالدو البرتغالي|الدون|cr7|cristiano|cristiano ronaldo','ليونيل ميسي|ميسي|البرغوث|messi|leo messi']},
+{id:'a1',c:'anime',t:'أكثر سلاسل المانغا مبيعاً في التاريخ',n:'ترتيب تقريبي حسب النسخ المتداولة',a:['ون بيس|ونبيس|ون بيس|one piece','غولغو 13|جولجو 13|golgo 13|golgo','المحقق كونان|كونان|detective conan|case closed|conan','دراغون بول|دراجون بول|كرات التنين|dragon ball|dragonball','دورايمون|دوريمون|doraemon','ناروتو|naruto','سلام دانك|slam dunk','كوتشيكامي|كوتشي كامي|kochikame','قاتل الشياطين|كيميتسو نو يايبا|demon slayer|kimetsu no yaiba','هجوم العمالقة|العمالقة|attack on titan|shingeki no kyojin|aot']},
+{id:'a2',c:'anime',t:'أفلام هاياو ميازاكي بالترتيب',n:'من 1984 إلى 2013',a:['ناوسيكا من وادي الرياح|ناوسيكا|ناوشيكا|nausicaa','قلعة في السماء|لابوتا|laputa|castle in the sky','جاري توتورو|توتورو|totoro|my neighbor totoro','خدمة توصيل كيكي|كيكي|kiki|kikis delivery service','بوركو روسو|porco rosso','الأميرة مونونوكي|مونونوكي|princess mononoke|mononoke','المخطوفة|سين وتشيهيرو|تشيهيرو|spirited away|chihiro','قلعة هاول المتحركة|قلعة هاول|هاول|howls moving castle|howl','بونيو|ponyo','الريح تعلو|الريح تهب|the wind rises|wind rises']},
+{id:'a3',c:'anime',t:'طاقم قبعة القش في ون بيس حسب الانضمام',n:'من القبطان إلى آخر المنضمين',a:['مونكي دي لوفي|لوفي|luffy','رورونوا زورو|زورو|zoro','نامي|nami','أوسوب|يوسوب|usopp|usop','سانجي|sanji','توني توني تشوبر|تشوبر|شوبر|chopper','نيكو روبن|روبن|robin','فرانكي|franky','بروك|brook','جينبي|جيمبي|jinbe|jimbei']},
+{id:'a4',c:'anime',t:'أول 10 بوكيمونات في البوكيديكس',n:'حسب الرقم من 001 إلى 010',a:['بلباسور|بولباسور|bulbasaur','إيفيسور|ايفيسور|ivysaur','فينوسور|venusaur','تشارماندر|شارماندر|charmander','تشارميليون|شارميليون|charmeleon','تشاريزارد|شاريزارد|تشارزارد|charizard','سكويرتل|سكورتل|squirtle','وارتورتل|wartortle','بلاستويز|بلاستويس|blastoise','كاتربي|كاتيربي|caterpie']},
+{id:'a5',c:'anime',t:'الوحوش ذات الذيول في ناروتو',n:'حسب عدد الذيول؛ اسم الوحش أو حامله الأشهر',a:['شوكاكو|غارا|shukaku|gaara','ماتاتابي|يوغيتو|matatabi|yugito','إيسوبو|ياغورا|isobu|yagura','سون غوكو (الأربعة ذيول)|سون غوكو|روشي|son goku|roshi','كوكو|هان|kokuo|han','سايكن|أوتاكاتا|saiken|utakata','تشومي|فو|chomei|fu','غيوكي|كيلر بي|بي|gyuki|killer bee|killerbee','كوراما|كيوبي|ناروتو|kurama|kyuubi|nine tails','جوبي|ذو العشرة ذيول|juubi|ten tails']},
+{id:'g1',c:'geo',t:'أكبر دول العالم مساحة',n:'من الأكبر إلى الأصغر',a:['روسيا|russia','كندا|canada','الولايات المتحدة|أمريكا|امريكا|usa|us|united states|america','الصين|china','البرازيل|brazil','أستراليا|استراليا|australia','الهند|india','الأرجنتين|الارجنتين|argentina','كازاخستان|kazakhstan','الجزائر|algeria']},
+{id:'g2',c:'geo',t:'أكثر دول العالم سكاناً',n:'حسب تقديرات الأمم المتحدة 2024',a:['الهند|india','الصين|china','الولايات المتحدة|أمريكا|امريكا|usa|us|united states|america','إندونيسيا|اندونيسيا|indonesia','باكستان|pakistan','نيجيريا|nigeria','البرازيل|brazil','بنغلاديش|بنجلاديش|bangladesh','روسيا|russia','إثيوبيا|اثيوبيا|الحبشة|ethiopia']},
+{id:'g3',c:'geo',t:'أكبر الدول العربية مساحة',n:'من الأكبر إلى الأصغر',a:['الجزائر|algeria','السعودية|المملكة العربية السعودية|saudi|saudi arabia','السودان|sudan','ليبيا|libya','موريتانيا|mauritania','مصر|egypt','الصومال|somalia','اليمن|yemen','المغرب|morocco','العراق|iraq']},
+{id:'g4',c:'geo',t:'أطول أنهار العالم',n:'من الأطول إلى الأقصر',a:['النيل|nile','الأمازون|الامازون|amazon','اليانغتسي|يانغتسي|اليانجتسي|يانجتسي|yangtze','المسيسيبي|ميسيسيبي|المسيسبي|ميزوري|mississippi|missouri','ينيسي|يينيسي|yenisei','النهر الأصفر|الاصفر|هوانغ هي|yellow river|huang he','أوب|اوب|إرتيش|ob|irtysh','بارانا|parana','الكونغو|الكونجو|congo','آمور|امور|amur']},
+{id:'g5',c:'geo',t:'أعلى قمم جبال العالم',n:'حسب الارتفاع عن سطح البحر',a:['إيفرست|ايفرست|افرست|everest','كي 2|كي تو|k2','كانشينجونغا|كانشنجونجا|كانجنجونجا|kangchenjunga','لوتسي|لوتسه|lhotse','ماكالو|makalu','تشو أويو|تشو اويو|cho oyu','دولاغيري|داولاجيري|دولاجيري|dhaulagiri','ماناسلو|manaslu','نانغا باربات|نانجا باربت|nanga parbat','أنابورنا|انابورنا|annapurna']},
+{id:'g6',c:'geo',t:'أكبر جزر العالم',n:'حسب المساحة (دون القارات)',a:['غرينلاند|جرينلاند|greenland','غينيا الجديدة|بابوا غينيا|new guinea','بورنيو|borneo','مدغشقر|madagascar','جزيرة بافن|بافن|baffin','سومطرة|sumatra','هونشو|honshu','جزيرة فيكتوريا|فيكتوريا|victoria island|victoria','بريطانيا العظمى|بريطانيا|great britain|britain','جزيرة إليسمير|إليسمير|اليسمير|ellesmere']},
+{id:'g7',c:'geo',t:'أكبر بحيرات العالم مساحة',n:'من الأكبر إلى الأصغر',a:['بحر قزوين|قزوين|caspian','بحيرة سوبيريور|سوبيريور|superior','بحيرة فيكتوريا|فيكتوريا|victoria','بحيرة هورون|هورون|huron','بحيرة ميشيغان|ميشيغان|ميتشيغان|michigan','بحيرة تنجانيقا|تنجانيقا|تنجانيكا|tanganyika','بحيرة بايكال|بايكال|بيكال|baikal','بحيرة الدب العظيم|الدب العظيم|great bear','بحيرة ملاوي|ملاوي|نياسا|malawi','بحيرة العبيد الكبرى|العبيد الكبرى|great slave']},
+{id:'c1',c:'culture',t:'أول 10 عناصر في الجدول الدوري',n:'حسب العدد الذري',a:['الهيدروجين|hydrogen|h','الهيليوم|helium|he','الليثيوم|lithium|li','البيريليوم|البريليوم|beryllium|be','البورون|boron|b','الكربون|carbon|c','النيتروجين|النتروجين|nitrogen|n','الأكسجين|الاكسجين|oxygen|o','الفلور|الفلورين|fluorine|f','النيون|neon|ne']},
+{id:'c2',c:'culture',t:'أطول ناطحات السحاب في العالم',n:'حسب الارتفاع المعماري',a:['برج خليفة|burj khalifa','ميرديكا 118|مرديكا 118|merdeka 118|merdeka','برج شنغهاي|شنغهاي|shanghai tower','أبراج البيت (برج الساعة)|أبراج البيت|برج الساعة|ساعة مكة|abraj al bait|makkah clock tower','مركز بينغ آن المالي|بينغ آن|ping an','برج لوتي العالمي|لوتي|lotte world tower|lotte','مركز التجارة العالمي الأول|مركز التجارة العالمي|برج الحرية|one world trade center|one wtc|freedom tower','مركز غوانغجو CTF|غوانغجو|guangzhou ctf|guangzhou','مركز تيانجين CTF|تيانجين|tianjin ctf|tianjin','برج سيتيك (تشاينا زون)|سيتيك|تشاينا زون|citic tower|china zun']},
+{id:'c3',c:'culture',t:'أكثر اللغات تحدثاً في العالم',n:'إجمالي المتحدثين حسب Ethnologue 2025 (تقريبي)',a:['الإنجليزية|الانجليزي|الانكليزية|english','الصينية الماندرين|الماندرين|الصينية|الصيني|mandarin|chinese','الهندية|الهندي|hindi','الإسبانية|الاسباني|spanish','العربية|العربي|arabic','الفرنسية|الفرنسي|french','البنغالية|البنغالي|bengali|bangla','البرتغالية|البرتغالي|portuguese','الروسية|الروسي|russian','الإندونيسية|الاندونيسي|indonesian|bahasa']},
+{id:'c4',c:'culture',t:'أول 10 خلفاء في الدولة الأموية',n:'بالترتيب الزمني',a:['معاوية بن أبي سفيان|معاوية|معاويه|معاوية الأول','يزيد بن معاوية|يزيد|يزيد الأول','معاوية بن يزيد|معاوية الثاني|معاوية','مروان بن الحكم|مروان','عبد الملك بن مروان|عبد الملك|عبدالملك','الوليد بن عبد الملك|الوليد|الوليد الأول','سليمان بن عبد الملك|سليمان','عمر بن عبد العزيز|عمر بن عبدالعزيز|عمر|عمر الثاني','يزيد بن عبد الملك|يزيد الثاني|يزيد','هشام بن عبد الملك|هشام']},
+{id:'c5',c:'culture',t:'مقياس موس لصلادة المعادن',n:'من الأليَن (1) إلى الأصلد (10)',a:['التلك|تلك|talc','الجبس|جبس|gypsum','الكالسيت|calcite','الفلوريت|fluorite','الأباتيت|الاباتيت|apatite','الأورثوكليز (الفلسبار)|الأورثوكليز|الاورثوكلاز|الفلسبار|orthoclase|feldspar','الكوارتز|المرو|quartz','التوباز|topaz','الكوروندوم|الكورندوم|الياقوت|corundum|sapphire|ruby','الألماس|الماس|diamond']},
+{id:'c6',c:'culture',t:'أكبر أجرام المجموعة الشمسية',n:'حسب نصف القطر',a:['الشمس|sun','المشتري|jupiter','زحل|saturn','أورانوس|اورانوس|uranus','نبتون|neptune','الأرض|earth','الزهرة|venus','المريخ|mars','غانيميد|جانيميد|ganymede','تيتان|titan']},
+{id:'v1',c:'games',t:'أكثر ألعاب الفيديو مبيعاً في التاريخ',n:'ترتيب تقريبي حسب النسخ المباعة',a:['ماينكرافت|ماين كرافت|minecraft','جي تي إيه 5|جي تي اي 5|قراند 5|gta 5|gta v|gta5|grand theft auto 5','تتريس|tetris','وي سبورتس|wii sports','ريد ديد ريدمبشن 2|ريد ديد 2|red dead redemption 2|rdr2|rdr 2','ماريو كارت 8|ماريو كارت|mario kart 8|mario kart','ببجي|بابجي|pubg|battlegrounds','تيراريا|terraria','ذا ويتشر 3|الويتشر 3|الويتشر|witcher 3|the witcher 3','سوبر ماريو بروس|سوبر ماريو|super mario bros|super mario']},
+{id:'v2',c:'games',t:'أكثر أجهزة الألعاب مبيعاً',n:'ترتيب تقريبي حسب الوحدات المباعة',a:['بلايستيشن 2|بلاي ستيشن 2|ps2|playstation 2','نينتندو سويتش|سويتش|switch|nintendo switch','نينتندو دي إس|دي اس|nintendo ds|ds','جيم بوي|جيم بوي كولور|game boy|gameboy','بلايستيشن 4|بلاي ستيشن 4|ps4|playstation 4','بلايستيشن 1|بلايستيشن|بلاي ستيشن 1|ps1|psx|playstation','نينتندو وي|وي|wii','بلايستيشن 5|بلاي ستيشن 5|ps5|playstation 5','إكس بوكس 360|اكس بوكس 360|xbox 360','جيم بوي أدفانس|جيم بوي ادفانس|gba|game boy advance']},
+{id:'v3',c:'games',t:'إصدارات جي تي إيه بالترتيب (1997–2009)',n:'حسب سنة الإصدار',a:['جي تي إيه الأولى|جي تي إيه 1|gta|gta 1|grand theft auto','جي تي إيه لندن 1969|لندن 1969|gta london|london 1969','جي تي إيه 2|gta 2|gta2','جي تي إيه 3|gta 3|gta iii|gta3','فايس سيتي|vice city|gta vice city','سان أندرياس|سان اندرياس|san andreas|gta san andreas','ليبرتي سيتي ستوريز|liberty city stories|lcs','فايس سيتي ستوريز|vice city stories|vcs','جي تي إيه 4|gta 4|gta iv|gta4','تشايناتاون وورز|تشاينا تاون|chinatown wars']},
+{id:'v4',c:'games',t:'أجزاء أساسنز كريد الرئيسية بالترتيب',n:'من 2007 إلى 2018',a:['أساسنز كريد 1|اساسنز كريد|assassins creed|assassins creed 1|ac1','أساسنز كريد 2|اساسنز كريد 2|assassins creed 2|ac2','براذرهود|brotherhood','ريفيليشنز|ريفلايشنز|revelations','أساسنز كريد 3|اساسنز كريد 3|assassins creed 3|ac3','بلاك فلاغ|بلاك فلاج|black flag|ac4|assassins creed 4','يونيتي|unity','سينديكيت|سنديكيت|syndicate','أوريجينز|اوريجنز|origins','أوديسي|اوديسي|odyssey']},
+{id:'v5',c:'games',t:'لعبة العام في حفل The Game Awards',n:'الفائزون من 2015 إلى 2024',a:['ذا ويتشر 3|الويتشر 3|الويتشر|the witcher 3|witcher 3','أوفرواتش|اوفر واتش|overwatch','زيلدا: بريث أوف ذا وايلد|زيلدا|breath of the wild|botw|zelda','غود أوف وار|جود اوف وار|god of war','سيكيرو|sekiro','ذا لاست أوف أس 2|ذا لاست اوف اس|the last of us 2|the last of us part 2|tlou2|the last of us','إت تيكس تو|it takes two','إلدن رينغ|الدن رينج|elden ring','بالدرز غيت 3|بالدرز جيت|baldurs gate 3|bg3','أسترو بوت|استرو بوت|astro bot']},
+{id:'k1',c:'cities',t:'عواصم أكبر 10 دول في العالم مساحة',n:'بترتيب مساحة الدولة',a:['موسكو|moscow','أوتاوا|اوتاوا|ottawa','واشنطن|واشنطن العاصمة|washington|washington dc','بكين|بيجين|beijing|peking','برازيليا|brasilia','كانبرا|canberra','نيودلهي|نيو دلهي|دلهي|new delhi|delhi','بوينس آيرس|بوينس ايرس|بوينس أيرس|buenos aires','أستانا|استانا|نور سلطان|astana|nur sultan','الجزائر العاصمة|الجزائر|algiers']},
+{id:'k2',c:'cities',t:'عواصم أكبر الدول العربية مساحة',n:'بترتيب مساحة الدولة',a:['الجزائر العاصمة|الجزائر|algiers','الرياض|riyadh','الخرطوم|khartoum','طرابلس|tripoli','نواكشوط|nouakchott','القاهرة|cairo','مقديشو|mogadishu','صنعاء|sanaa','الرباط|rabat','بغداد|baghdad']},
+{id:'k3',c:'cities',t:'أكبر مدن العالم سكاناً',n:'التجمعات الحضرية حسب تقرير الأمم المتحدة 2018',a:['طوكيو|tokyo','دلهي|نيودلهي|delhi|new delhi','شنغهاي|شانغهاي|shanghai','ساو باولو|ساوباولو|sao paulo','مكسيكو سيتي|مدينة مكسيكو|مكسيكو|mexico city','القاهرة|cairo','مومباي|بومباي|mumbai|bombay','بكين|بيجين|beijing','دكا|داكا|dhaka','أوساكا|اوساكا|osaka']},
+{id:'k4',c:'cities',t:'أصغر دول العالم مساحة',n:'من الأصغر إلى الأكبر',a:['الفاتيكان|vatican','موناكو|monaco','ناورو|nauru','توفالو|tuvalu','سان مارينو|san marino','ليختنشتاين|liechtenstein','جزر مارشال|مارشال|marshall islands|marshall','سانت كيتس ونيفيس|سانت كيتس|saint kitts|st kitts','المالديف|جزر المالديف|maldives','مالطا|malta']},
+{id:'k5',c:'cities',t:'الدول التي يعبرها نهر الدانوب',n:'من المنبع إلى المصب',a:['ألمانيا|المانيا|germany','النمسا|austria','سلوفاكيا|slovakia','المجر|هنغاريا|hungary','كرواتيا|croatia','صربيا|serbia','رومانيا|romania','بلغاريا|bulgaria','مولدوفا|مولدافيا|moldova','أوكرانيا|اوكرانيا|ukraine']},
+{id:'k6',c:'cities',t:'أكبر الدول الأفريقية مساحة',n:'من الأكبر إلى الأصغر',a:['الجزائر|algeria','الكونغو الديمقراطية|الكونغو|زائير|dr congo|congo','السودان|sudan','ليبيا|libya','تشاد|chad','النيجر|niger','أنغولا|انغولا|انجولا|angola','مالي|mali','جنوب أفريقيا|جنوب افريقيا|south africa','إثيوبيا|اثيوبيا|الحبشة|ethiopia']},
+{id:'h1',c:'history',t:'أوائل خلفاء الدولة العباسية',n:'بالترتيب الزمني',a:['أبو العباس السفاح|السفاح|ابو العباس','أبو جعفر المنصور|المنصور|ابو جعفر','المهدي|محمد المهدي','الهادي|موسى الهادي','هارون الرشيد|الرشيد|هارون','الأمين|محمد الأمين','المأمون|عبد الله المأمون','المعتصم|المعتصم بالله','الواثق|الواثق بالله','المتوكل|المتوكل على الله']},
+{id:'h2',c:'history',t:'أوائل سلاطين الدولة العثمانية',n:'بالترتيب حتى سليمان القانوني',a:['عثمان الأول|عثمان|عثمان بن أرطغرل|osman','أورخان|اورخان|orhan','مراد الأول|مراد|murad','بايزيد الأول|بايزيد الصاعقة|يلدرم|بايزيد|bayezid','محمد الأول|محمد جلبي|محمد|mehmed','مراد الثاني|مراد|murad ii','محمد الفاتح|محمد الثاني|الفاتح|محمد|mehmed ii','بايزيد الثاني|بايزيد|bayezid ii','سليم الأول|سليم|ياووز|selim','سليمان القانوني|سليمان|القانوني|suleiman']},
+{id:'h3',c:'history',t:'أوائل رؤساء الولايات المتحدة',n:'بالترتيب الزمني',a:['جورج واشنطن|واشنطن|washington','جون آدامز|آدامز|ادامز|john adams|adams','توماس جيفرسون|جيفرسون|jefferson','جيمس ماديسون|ماديسون|madison','جيمس مونرو|مونرو|monroe','جون كوينسي آدامز|كوينسي آدامز|آدامز|ادامز|john quincy adams|adams','أندرو جاكسون|جاكسون|jackson','مارتن فان بيورين|فان بيورين|فان بيرن|van buren','ويليام هنري هاريسون|هاريسون|harrison','جون تايلر|تايلر|tyler']},
+{id:'h4',c:'history',t:'أوائل أباطرة روما',n:'بالترتيب الزمني من أغسطس',a:['أغسطس|اغسطس|أوكتافيان|augustus|octavian','تيبيريوس|طيباريوس|tiberius','كاليغولا|كاليجولا|caligula','كلوديوس|claudius','نيرون|nero','غالبا|جالبا|galba','أوثو|اوتو|otho','فيتيليوس|vitellius','فسبازيان|فيسباسيان|vespasian','تيتوس|titus']},
+{id:'h5',c:'history',t:'رؤساء وزراء بريطانيا منذ 1979',n:'بالترتيب الزمني حتى 2024',a:['مارغريت تاتشر|تاتشر|thatcher','جون ميجور|ميجور|major','توني بلير|بلير|blair','غوردون براون|براون|brown','ديفيد كاميرون|كاميرون|cameron','تيريزا ماي|ماي|may','بوريس جونسون|جونسون|johnson','ليز تراس|تراس|truss','ريشي سوناك|سوناك|sunak','كير ستارمر|ستارمر|starmer']},
+{id:'h6',c:'history',t:'أول 10 رواد مشوا على سطح القمر',n:'بالترتيب الزمني لبرنامج أبولو',a:['نيل آرمسترونغ|آرمسترونغ|ارمسترونج|armstrong','باز ألدرين|ألدرين|aldrin','بيت كونراد|كونراد|conrad','آلان بين|بين|bean','آلان شيبرد|شيبرد|shepard','إدغار ميتشل|ميتشل|mitchell','ديفيد سكوت|سكوت|scott','جيمس إروين|إروين|اروين|irwin','جون يونغ|يونغ|young','تشارلي ديوك|ديوك|duke']}
+];
+const BYID={};const CAP={};CK.forEach(c=>CAP[c]=0);
+
+/* ===== محرك المطابقة ===== */
+const ROMAN={ii:'2',iii:'3',iv:'4',v:'5'};
+const FILL=new Set(['جبل','قمه','نهر','بحيره','جزيره','لعبه','فيلم','منتخب','دوله','عنصر','mount','mt','lake','river','island']);
+function norm(s){
+  s=String(s||'').toLowerCase().normalize('NFKD');
+  s=s.replace(/[̀-ًͯ-ٰٟـ]/g,'')
+     .replace(/ٱ/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ء/g,'')
+     .replace(/غ/g,'ج').replace(/ظ/g,'ض').replace(/پ/g,'ب').replace(/ڤ/g,'ف').replace(/[گک]/g,'ك').replace(/ی/g,'ي')
+     .replace(/تش/g,'ش').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+     .replace(/[^\p{L}\p{N}\s]/gu,' ');
+  let w=s.split(/\s+/).filter(Boolean);
+  w=w.filter(x=>x!=='the').map(x=>x.length>3&&x.startsWith('ال')?x.slice(2):x);
+  if(w.length>1){const f=w.filter(x=>!FILL.has(x));if(f.length)w=f}
+  if(w.length>1) w=w.map(x=>ROMAN[x]||x);
+  return w.join('');
+}
+BANK.forEach(l=>{BYID[l.id]=l;CAP[l.c]++;l.d=l.a.map(s=>s.split('|')[0]);l.k=l.a.map(s=>[...new Set(s.split('|').map(norm).filter(Boolean))])});
+function lev(a,b,max){
+  if(Math.abs(a.length-b.length)>max)return max+1;
+  let p=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){const c=[i];let lo=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(c[j]<lo)lo=c[j]}if(lo>max)return max+1;p=c}
+  return p[b.length];
+}
+const tolFor=n=>n<=3?0:n<=8?1:n<=13?2:3;
+const digits=s=>s.replace(/\D/g,'');
+function match(list,rev,input){
+  const q=norm(input);if(!q)return{k:'empty'};
+  let exU=-1,exR=-1,fu=null,fr=null;
+  list.k.forEach((al,i)=>{const open=rev[i]!=null;for(const a of al){
+    if(a===q){if(!open&&exU<0)exU=i;if(open&&exR<0)exR=i;continue}
+    if(digits(a)!==digits(q))continue;
+    const t=Math.min(tolFor(a.length),tolFor(q.length));if(!t)continue;
+    const d=lev(a,q,t);if(d>t)continue;
+    if(!open){if(!fu||d<fu.d)fu={i,d}}else if(!fr||d<fr.d)fr={i,d};
+  }});
+  if(exU>=0)return{k:'ok',i:exU};if(exR>=0)return{k:'dup',i:exR};
+  if(fu&&(!fr||fu.d<=fr.d))return{k:'ok',i:fu.i};if(fr)return{k:'dup',i:fr.i};
+  return{k:'bad',q};
+}
+
+/* ===== الصوت ===== */
+const AU={ctx:null,on:load('top10-sound',true)};
+function actx(){if(!AU.ctx){try{AU.ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AU.ctx.state==='suspended')AU.ctx.resume().catch(()=>{});return AU.ctx}
+function tone(f,d,type,v,when,f2){if(!AU.on)return;const c=actx();if(!c)return;const t=c.currentTime+(when||0);const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.15,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.05)}
+const SFX={
+  ok(){tone(500,.18,'sine',.08,0,1500);[523,659,784,1047].forEach((f,i)=>tone(f,.3,'triangle',.15,.12+i*.07))},
+  bad(){tone(150,.5,'sawtooth',.12);tone(112,.5,'square',.07,.02)},
+  dup(){tone(440,.1,'sine',.12);tone(440,.1,'sine',.12,.15)},
+  hint(){tone(880,.15,'sine',.12);tone(1320,.22,'sine',.1,.1)},
+  tick(){tone(1250,.05,'square',.04)},
+  end(good){(good?[523,659,784,1047,1319]:[392,330,262]).forEach((f,i)=>tone(f,.32,'triangle',.15,i*.12))},
+  start(){[392,523,659,784].forEach((f,i)=>tone(f,.22,'triangle',.12,i*.09))}
+};
+const SPK_ON='<svg viewBox="0 0 24 24" fill="none" stroke="#f3c552" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#f3c552"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const SPK_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="#f3c552" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#f3c552"/><path d="M16 9l6 6M22 9l-6 6"/></svg>';
+function sndUI(){$('#sndBtn').innerHTML=AU.on?SPK_ON:SPK_OFF;$('#sndBtn').setAttribute('aria-pressed',String(!AU.on));$('#sndBtn').setAttribute('aria-label',AU.on?'كتم الصوت':'تشغيل الصوت')}
+$('#sndBtn').addEventListener('click',()=>{AU.on=!AU.on;save('top10-sound',AU.on);sndUI();if(AU.on)SFX.hint()});
+addEventListener('pointerdown',()=>actx(),{once:true});
+
+/* ===== واجهة عامة ===== */
+let toastT;
+function toast(msg,kind){const t=$('#toast');t.textContent=msg;t.className='toast show '+(kind||'');clearTimeout(toastT);toastT=setTimeout(()=>t.className='toast',2000)}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id!=='game'){$('#sum').hidden=true}scrollTo({top:0})}
+const isTouch=matchMedia('(pointer:coarse)').matches;
+(function emblem(){let h='';for(let i=0;i<10;i++){const a=(i/10)*Math.PI*2-Math.PI/2,x=120+93*Math.cos(a),y=120+93*Math.sin(a);h+=`<circle class="bulb" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="url(#bl)" style="animation-delay:${(i*.16).toFixed(2)}s"/>`}$('#bulbs').innerHTML=h})();
+$('#stats').innerHTML=`<span><b>${BANK.length}</b> قائمة</span><span><b>${CK.length}</b> تصنيفات</span><span><b>${BANK.length*10}</b> إجابة</span>`;
+
+/* ===== الإعداد ===== */
+const MODE_LBL={solo:'فردي',local:'ثنائي على نفس الجهاز',online:'ثنائي أونلاين'};
+const CFG=Object.assign({mode:'solo',names:['',''],rounds:3,cats:['football','geo','anime'],roundTime:120,turnTime:30,keep:true},load('top10-cfg',{}));
+function fixCats(){
+  CFG.rounds=Math.max(1,Math.min(10,CFG.rounds|0||3));
+  CFG.cats=(CFG.cats||[]).filter(c=>CATS[c]).slice(0,CFG.rounds);
+  while(CFG.cats.length<CFG.rounds){const used={};CFG.cats.forEach(c=>used[c]=(used[c]||0)+1);const ok=shuffle(CK).find(c=>(used[c]||0)<CAP[c]);CFG.cats.push(ok)}
+}
+function randomFill(){const cap={...CAP},out=[];let pool=[];while(out.length<CFG.rounds){if(!pool.length)pool=shuffle(CK.filter(c=>cap[c]>0));const c=pool.pop();if(cap[c]>0){out.push(c);cap[c]--}}CFG.cats=out}
+function openSetup(mode){
+  if(mode)CFG.mode=mode;fixCats();
+  const duo=CFG.mode!=='solo',on=CFG.mode==='online';
+  $('#suMode').textContent='الوضع: '+MODE_LBL[CFG.mode];
+  $('#p1l').textContent=duo?'اسم اللاعب الأول':'اسم اللاعب';
+  $('#p1').value=on?NET.myName:(CFG.names[0]||'');$('#p1').disabled=on;
+  $('#p2w').hidden=!duo;$('#p2').value=on?(NET.guestName||''):(CFG.names[1]||'');$('#p2').disabled=on;
+  $('#rtw').hidden=duo;$('#ttw').hidden=!duo;$('#kpw').hidden=!duo;
+  $('#rt').value=String(CFG.roundTime);$('#tt').value=String(CFG.turnTime);$('#kp').checked=!!CFG.keep;
+  renderRounds();rulesText();show('setup');
+  $('#topInfo').textContent=MODE_LBL[CFG.mode];
+}
+function rulesText(){
+  $('#suRules').textContent=CFG.mode==='solo'
+   ?'اكشف أكبر عدد من الإجابات قبل نفاد الوقت أو الأخطاء الخمسة. المركز الأول 10 نقاط ويتصاعد حتى 100 للعاشر. لديك تلميحان في كل جولة (−5 نقاط لكل تلميح)، وكشف القائمة كاملة يمنحك +50.'
+   :`يتناوب اللاعبان على التخمين. الإجابة الصحيحة تضيف نقاط مركزها لصاحبها ${CFG.keep?'وتُبقي الدور معه':'وتنقل الدور للخصم'}. الإجابة الخاطئة أو انتهاء وقت الدور تستهلك خطأً من الأخطاء الخمسة المشتركة وتنقل الدور. لكل لاعب تلميح واحد في الجولة (−5 نقاط).`;
+}
+function renderRounds(){
+  $('#rCount').textContent=CFG.rounds;
+  $('#rRows').innerHTML=CFG.cats.map((c,i)=>`<label class="rrow"><span>الجولة ${i+1}</span><select data-r="${i}">${CK.map(k=>`<option value="${k}"${k===c?' selected':''}>${CATS[k]}</option>`).join('')}</select></label>`).join('');
+  const used={};CFG.cats.forEach(c=>used[c]=(used[c]||0)+1);
+  $('#rAvail').textContent=CK.map(k=>`${CATS[k]} ${used[k]||0}/${CAP[k]}`).join(' · ');
+  const over=CK.filter(k=>(used[k]||0)>CAP[k]);
+  $('#rErr').textContent=over.length?`لا تكفي القوائم: ${over.map(k=>`«${CATS[k]}» فيها ${CAP[k]} قوائم فقط`).join('، ')}. غيّر تصنيف بعض الجولات حتى لا تتكرر قائمة.`:'';
+  $('#startBtn').disabled=!!over.length;
+}
+$('#rRows').addEventListener('change',e=>{const r=e.target.dataset.r;if(r!=null){CFG.cats[+r]=e.target.value;renderRounds()}});
+$('#rMinus').addEventListener('click',()=>{if(CFG.rounds>1){CFG.rounds--;fixCats();renderRounds()}});
+$('#rPlus').addEventListener('click',()=>{if(CFG.rounds<10){CFG.rounds++;fixCats();renderRounds()}});
+$('#rRand').addEventListener('click',()=>{randomFill();renderRounds();toast('تم توزيع التصنيفات عشوائياً','ok')});
+$('#kp').addEventListener('change',()=>{CFG.keep=$('#kp').checked;rulesText()});
+$('#startBtn').addEventListener('click',()=>{
+  CFG.roundTime=+$('#rt').value;CFG.turnTime=+$('#tt').value;CFG.keep=$('#kp').checked;
+  if(CFG.mode!=='online'){CFG.names=[$('#p1').value.trim(),$('#p2').value.trim()]}
+  save('top10-cfg',{...CFG,mode:undefined});
+  if(CFG.mode==='online'&&!NET.kind){toast('الخصم غير متصل بعد','bad');return}
+  startMatch();
+});
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.mode;actx();if(m==='online'){openLobby()}else{netReset();openSetup(m)}}));
+
+/* ===== المحرك (السلطة: الجهاز المحلي أو مضيف الغرفة) ===== */
+let S=null,lastEv=0,builtKey='',lastTick=-1,lastTurn=-1;
+const PTS=i=>(i+1)*10,HINT=5,BONUS=50,MAXX=5;
+function ev(k,x){S.ev=Object.assign({n:(S.ev?S.ev.n:0)+1,k},x||{})}
+function pickPlan(cats){
+  const recent=load('top10-recent',[]),used=new Set();
+  return cats.map(c=>{const o=shuffle(BANK.filter(l=>l.c===c&&!used.has(l.id)));o.sort((a,b)=>(recent.includes(a.id)?1:0)-(recent.includes(b.id)?1:0));used.add(o[0].id);return o[0].id});
+}
+function startMatch(){
+  const duo=CFG.mode!=='solo';
+  const names=CFG.mode==='online'?[NET.myName||'المضيف',NET.guestName||'الضيف']:duo?[CFG.names[0]||'اللاعب الأول',CFG.names[1]||'اللاعب الثاني']:[CFG.names[0]||'المتسابق'];
+  S={id:Math.random().toString(36).slice(2,8),mode:CFG.mode,players:names.map(n=>({name:n,total:0,found:0})),cats:[...CFG.cats],plan:pickPlan(CFG.cats),
+     roundTime:CFG.roundTime,turnTime:CFG.turnTime,keep:CFG.keep,rs:[],r:0,ev:null};
+  startRound(0);sync();
+}
+function startRound(r){
+  const n=S.players.length;
+  Object.assign(S,{r,phase:'play',rev:Array(10).fill(null),hint:Array(10).fill(0),strikes:0,wrong:[],why:'',bonus:false,
+    hintsLeft:n>1?[1,1]:[2],turn:r%n,timeLeft:n>1?S.turnTime:S.roundTime});
+  S.rs[r]=S.players.map(()=>0);ev('round');
+}
+function passTurn(){S.turn=(S.turn+1)%S.players.length;S.timeLeft=S.turnTime}
+function endRound(why){
+  S.phase='roundEnd';S.why=why;
+  if(why==='all'&&S.players.length===1){S.rs[S.r][0]+=BONUS;S.players[0].total+=BONUS;S.bonus=true}
+  ev('end',{why});
+}
+function addPts(p,v){S.rs[S.r][p]+=v;S.players[p].total+=v}
+function apply(a,from){
+  if(!S)return;
+  if(a.t==='next'){if(S.phase!=='roundEnd')return;if(S.r+1<S.plan.length)startRound(S.r+1);else{S.phase='final';ev('final');save('top10-recent',[...S.plan,...load('top10-recent',[])].slice(0,16))}return}
+  if(S.phase!=='play')return;
+  const duo=S.players.length>1;
+  if(a.t==='tick'){
+    S.timeLeft--;
+    if(S.timeLeft<=0){if(!duo)return endRound('time');S.strikes++;ev('time',{p:S.turn});if(S.strikes>=MAXX)return endRound('x');passTurn()}
+    return;
+  }
+  if(S.mode==='online'&&from!==S.turn)return;
+  const p=duo?S.turn:0;
+  if(a.t==='giveup'){if(!duo)endRound('give');return}
+  if(a.t==='hint'){
+    if(S.hintsLeft[p]<=0)return;
+    const c=S.rev.map((v,i)=>v==null&&!S.hint[i]?i:-1).filter(i=>i>=0);if(!c.length)return;
+    const i=c[Math.random()*c.length|0];S.hint[i]=1;S.hintsLeft[p]--;addPts(p,-HINT);ev('hint',{i,p});return;
+  }
+  if(a.t==='guess'){
+    const text=String(a.text||'').slice(0,60);
+    const m=match(BYID[S.plan[S.r]],S.rev,text);
+    if(m.k==='empty')return;
+    if(m.k==='ok'){
+      S.rev[m.i]=p;addPts(p,PTS(m.i));S.players[p].found++;ev('ok',{i:m.i,p,pts:PTS(m.i)});
+      if(S.rev.every(v=>v!=null))return endRound('all');
+      if(duo){if(S.keep)S.timeLeft=S.turnTime;else passTurn()}
+      return;
+    }
+    if(m.k==='dup'){ev('dup',{i:m.i});return}
+    if(S.wrong.includes(m.q)){ev('rep',{txt:text});return}
+    S.wrong.push(m.q);S.strikes++;ev('bad',{p,txt:text});
+    if(S.strikes>=MAXX)return endRound('x');
+    if(duo)passTurn();
+  }
+}
+function authoritative(){return S&&(S.mode!=='online'||NET.role==='host')}
+function dispatch(a){
+  if(!S)return;
+  if(S.mode==='online'&&NET.role==='guest'){netSend({t:'act',a});return}
+  apply(a,S.mode==='online'?NET.me:S.turn);sync();
+}
+function sync(){render();if(S&&S.mode==='online'&&NET.role==='host')netSend({t:'state',s:S})}
+setInterval(()=>{
+  if(!authoritative()||S.phase!=='play')return;
+  if(document.hidden&&S.mode!=='online')return;
+  apply({t:'tick'});sync();
+},1000);
+
+/* ===== العرض ===== */
+const WHY={all:'كُشفت القائمة كاملة!',x:'استُنفدت الأخطاء الخمسة',time:'انتهى وقت الجولة',give:'أنهيت الجولة'};
+function hintStr(name){const n=name.replace(/\s*\(.*?\)\s*/g,'').trim().replace(/^ال(?=\S{2})/,'');const c=n.replace(/\s/g,'').length;const w=n.split(/\s+/).length;return `${n[0]}${'ـ'.repeat(2)} · ${c} ${c>=3&&c<=10?'أحرف':'حرفاً'}${w>1?` · ${w} كلمات`:''}`}
+function buildBoard(){
+  const l=BYID[S.plan[S.r]];
+  $('#board').innerHTML=l.d.map((_,i)=>`<div class="card" id="c${i}"><div class="inner"><div class="face front"><b class="num">${i+1}</b><span class="q">؟ ؟ ؟</span><em class="pts">${PTS(i)}</em></div><div class="face back"><b class="num">${i+1}</b><span class="ans"></span><em class="pts">+${PTS(i)}</em><small class="who"></small></div></div></div>`).join('');
+  $('#gCat').textContent=CATS[l.c];$('#gTitle').textContent=l.t;$('#gNote').textContent=l.n;
+  $('#gX').innerHTML=Array.from({length:MAXX},()=>'<span class="x">✕</span>').join('');
+}
+function render(){
+  if(!S)return;
+  if(S.phase==='final'){if(!$('#final').classList.contains('on'))renderFinal();fx();return}
+  if(!$('#game').classList.contains('on'))show('game');
+  const key=S.id+'-'+S.r;if(key!==builtKey){builtKey=key;buildBoard()}
+  const l=BYID[S.plan[S.r]],duo=S.players.length>1,on=S.mode==='online',play=S.phase==='play';
+  $('#gRound').textContent=`الجولة ${S.r+1}/${S.plan.length}`;
+  $('#topInfo').textContent=`${MODE_LBL[S.mode]} · ${CATS[l.c]}`;
+  l.d.forEach((name,i)=>{
+    const c=$('#c'+i),who=S.rev[i],open=who!=null||!play;
+    c.classList.toggle('open',open);c.classList.toggle('missed',who==null&&!play);
+    c.querySelector('.ans').textContent=open?name:'';
+    c.querySelector('.back .pts').textContent=who==null?PTS(i):'+'+PTS(i);
+    const w=c.querySelector('.who');w.textContent=duo&&who!=null?S.players[who].name:'';w.className='who'+(who===1?' p2':'');
+    const q=c.querySelector('.q');q.textContent=S.hint[i]&&!open?hintStr(name):'؟ ؟ ؟';q.classList.toggle('h',!!S.hint[i]);
+  });
+  document.querySelectorAll('#gX .x').forEach((x,i)=>x.classList.toggle('on',i<S.strikes));
+  $('#gPlayers').innerHTML=S.players.map((p,i)=>`<div class="pl${i===1?' p2':''}${duo&&play&&S.turn===i?' act':''}"><span class="nm">${esc(p.name)}${on&&NET.me===i?' <em>(أنت)</em>':''}</span><b class="sc">${p.total}</b><small>الجولة: ${S.rs[S.r][i]} · تلميح ${S.hintsLeft[i]}</small></div>`).join('');
+  const tot=duo?S.turnTime:S.roundTime,tl=Math.max(0,S.timeLeft);
+  $('#gTime').textContent=tl;$('#gTimeL').textContent=duo?'وقت الدور':'وقت الجولة';
+  $('#gArc').style.strokeDashoffset=String(119.4*(1-tl/tot));
+  $('#gTimer').classList.toggle('low',play&&tl<=5);
+  const myTurn=play&&(!on||S.turn===NET.me);
+  if(play&&tl<=5&&tl!==lastTick&&(myTurn||!duo)){SFX.tick()}lastTick=tl;
+  const tn=$('#gTurn');
+  if(duo&&play){tn.innerHTML=on?(myTurn?'دورك الآن! اكتب إجابتك':`دور <b>${esc(S.players[S.turn].name)}</b>... انتظر`):`الدور الآن: <b>${esc(S.players[S.turn].name)}</b>`;tn.className='turn'+(S.turn===1?' p2':'');
+    if(lastTurn!==S.turn){void tn.offsetWidth;tn.classList.add('flash');if(myTurn&&!isTouch)setTimeout(()=>$('#gIn').focus(),50)}}
+  else{tn.innerHTML=play?`كُشفت <b>${S.rev.filter(v=>v!=null).length}</b> من 10`:'';tn.className='turn'}
+  lastTurn=S.turn;
+  const inp=$('#gIn');inp.disabled=!myTurn;$('#gSend').disabled=!myTurn;
+  inp.placeholder=myTurn?(duo&&!on?`${S.players[S.turn].name}: اكتب إجابتك...`:'اكتب إجابتك...'):(play?'انتظر دورك...':'انتهت الجولة');
+  const hp=duo?S.turn:0;
+  $('#gHint').textContent=`تلميح (${S.hintsLeft[hp]}) −${HINT}`;$('#gHint').disabled=!myTurn||S.hintsLeft[hp]<=0;
+  $('#gGive').hidden=duo;$('#gGive').disabled=!play;
+  $('#gNet').innerHTML=on?`<i class="dot ${NET.kind?'ok':''}"></i>${NET.kind==='p2p'?'متصل عبر الإنترنت':NET.kind==='local'?'متصل محلياً':'غير متصل'} · ${esc(NET.code||'')}`:'';
+  renderSummary();fx();
+}
+function renderSummary(){
+  const o=$('#sum');
+  if(S.phase!=='roundEnd'){o.hidden=true;o.classList.remove('min');return}
+  const last=S.r+1>=S.plan.length,found=S.rev.filter(v=>v!=null).length;
+  if(o.hidden){o.hidden=false;o.classList.remove('min');o.classList.add('late')}
+  $('#sKick').textContent=`نهاية الجولة ${S.r+1} من ${S.plan.length}`;
+  $('#sHead').textContent=`كُشفت ${found} من 10`;
+  $('#sWhy').textContent=WHY[S.why]+(S.bonus?` مكافأة +${BONUS}`:'');
+  $('#sRows').innerHTML=S.players.map((p,i)=>`<div class="sr"><b>${esc(p.name)}</b><span class="rp">${S.rs[S.r][i]>=0?'+':''}${S.rs[S.r][i]} هذه الجولة</span><span class="tt">${p.total}</span></div>`).join('');
+  $('#sNext').textContent=last?'النتيجة النهائية':'الجولة التالية';
+  $('#sMinT').textContent=`الجولة ${S.r+1}: ${S.players.map(p=>`${p.name} ${p.total}`).join(' · ')}`;
+  $('#sWait').textContent=S.mode==='online'?'يمكن لأي لاعب الانتقال للجولة التالية.':'';
+}
+function fx(){
+  if(!S||!S.ev||S.ev.n===lastEv)return;lastEv=S.ev.n;const e=S.ev,P=S.players;
+  const card=i=>$('#c'+i);
+  const flash=(i,cls)=>{const c=card(i);if(!c)return;c.classList.remove(cls);void c.offsetWidth;c.classList.add(cls);setTimeout(()=>c.classList.remove(cls),1600)};
+  switch(e.k){
+    case 'ok':SFX.ok();flash(e.i,'flash');toast(`صحيح! +${e.pts}${P.length>1?' لـ '+P[e.p].name:''}`,'ok');break;
+    case 'bad':SFX.bad();{const b=$('#board');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}toast(`«${e.txt}» ليست في القائمة ✕`,'bad');break;
+    case 'dup':SFX.dup();flash(e.i,'ping');toast('هذه الإجابة مكشوفة مسبقاً، لن تُحتسب خطأً','warn');break;
+    case 'rep':SFX.dup();toast('جرّبت هذه الإجابة من قبل، لن تُحتسب خطأً','warn');break;
+    case 'hint':SFX.hint();flash(e.i,'ping');toast(`تلميح على المركز ${e.i+1} (−${HINT})`,'warn');break;
+    case 'time':SFX.bad();toast(`انتهى وقت ${P[e.p].name}! يُحتسب خطأ`,'bad');break;
+    case 'end':SFX.end(e.why==='all');break;
+    case 'round':SFX.start();break;
+    case 'final':SFX.end(true);break;
+  }
+}
+function renderFinal(){
+  show('final');$('#sum').hidden=true;
+  const P=S.players,duo=P.length>1,on=S.mode==='online';
+  $('#topInfo').textContent=MODE_LBL[S.mode]+' · النهاية';
+  if(duo){
+    const [a,b]=P;const w=a.total===b.total?-1:a.total>b.total?0:1;
+    $('#fHead').textContent=w<0?'تعادل مثير!':`الفائز: ${P[w].name}`;
+    $('#fSub').textContent=w<0?`النتيجة ${a.total} – ${b.total}`:`بفارق ${Math.abs(a.total-b.total)} نقطة`;
+    $('#fPod').innerHTML=P.map((p,i)=>`<div class="pod${i===w?' win':''}"><span>${esc(p.name)}${on&&NET.me===i?' (أنت)':''}</span><b>${p.total}</b><small>${p.found} إجابة صحيحة</small></div>`).join('');
+  }else{
+    const max=S.plan.length*(550+BONUS),pc=Math.max(0,P[0].total)/max;
+    const title=pc>=.8?'أسطورة الاستوديو':pc>=.55?'نجم المسابقة':pc>=.3?'متسابق واعد':'بداية الطريق';
+    $('#fHead').textContent=title;
+    $('#fSub').textContent=`${P[0].name}، كشفت ${P[0].found} من ${S.plan.length*10} إجابة`;
+    $('#fPod').innerHTML=`<div class="pod win"><span>المجموع الكلي</span><b>${P[0].total}</b><small>من أصل ${max} ممكنة</small></div>`;
+  }
+  const head=`<thead><tr><th>الجولة</th><th>التصنيف</th><th>القائمة</th>${P.map(p=>`<th class="n">${esc(p.name)}</th>`).join('')}</tr></thead>`;
+  const rows=S.plan.map((id,r)=>`<tr><td>${r+1}</td><td>${CATS[BYID[id].c]}</td><td>${esc(BYID[id].t)}</td>${P.map((_,i)=>`<td class="n">${S.rs[r]?S.rs[r][i]:0}</td>`).join('')}</tr>`).join('');
+  $('#fTbl').innerHTML=head+`<tbody>${rows}</tbody><tfoot><tr><td colspan="3">المجموع</td>${P.map(p=>`<td class="n">${p.total}</td>`).join('')}</tr></tfoot>`;
+  const guest=on&&NET.role==='guest';
+  $('#fAgain').hidden=guest;$('#fEdit').hidden=guest;
+  $('#fWait').textContent=guest?'بانتظار المضيف لبدء مباراة جديدة أو تعديل الجولات.':'';
+  const card=$('#fCard');card.querySelectorAll('.conf').forEach(c=>c.remove());
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<40;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'%';c.style.animationDuration=(2.2+Math.random()*2.5)+'s';c.style.animationDelay=(Math.random()*1.2)+'s';card.appendChild(c)}
+}
+
+/* ===== أحداث اللعب ===== */
+$('#gForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#gIn').value.trim();if(!v)return;$('#gIn').value='';dispatch({t:'guess',text:v});if(!isTouch)$('#gIn').focus()});
+$('#gHint').addEventListener('click',()=>dispatch({t:'hint'}));
+$('#gGive').addEventListener('click',()=>dispatch({t:'giveup'}));
+$('#sNext').addEventListener('click',()=>dispatch({t:'next'}));
+$('#sMin').addEventListener('click',()=>$('#sum').classList.add('min'));
+$('#sMax').addEventListener('click',()=>{const o=$('#sum');o.classList.remove('min','late')});
+$('#fAgain').addEventListener('click',()=>{if(S){CFG.cats=[...S.cats];}startMatch()});
+$('#fEdit').addEventListener('click',()=>{if(S)CFG.cats=[...S.cats];CFG.rounds=CFG.cats.length;if(S&&S.mode==='online'){S=null;netSend({t:'state',s:null})}else S=null;openSetup()});
+$('#fHome').addEventListener('click',goHome);
+$('#homeBtn').addEventListener('click',()=>{if(S&&S.phase!=='final'){$('#leave').hidden=false}else goHome()});
+$('#lNo').addEventListener('click',()=>$('#leave').hidden=true);
+$('#lYes').addEventListener('click',()=>{$('#leave').hidden=true;goHome()});
+function goHome(){if(NET.role)netSend({t:'bye'});netReset();S=null;builtKey='';$('#topInfo').textContent='';show('home')}
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#leave').hidden=true}});
+
+/* ===== الشبكة: WebRTC عبر PeerJS، مع بديل محلي (BroadcastChannel / localStorage) ===== */
+const NET={role:null,me:0,kind:null,conn:null,peer:null,local:null,code:'',myId:'',myName:'',guestId:null,guestName:'',joinT:null};
+const ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const genCode=()=>Array.from({length:5},()=>ABC[Math.random()*ABC.length|0]).join('');
+function netReset(){
+  try{NET.peer&&NET.peer.destroy()}catch(e){}try{NET.local&&NET.local.close()}catch(e){}clearTimeout(NET.joinT);
+  Object.assign(NET,{role:null,me:0,kind:null,conn:null,peer:null,local:null,code:'',guestId:null,guestName:''});
+}
+function openLocal(code,onmsg){
+  let bc=null,ls=false;const key='top10-ls-'+code;
+  const onSt=e=>{if(e.key===key&&e.newValue){try{onmsg(JSON.parse(e.newValue).m)}catch(x){}}};
+  try{bc=new BroadcastChannel('top10-'+code);bc.onmessage=e=>onmsg(e.data)}catch(e){bc=null}
+  if(!bc){try{localStorage.setItem('top10-probe','1');ls=true;addEventListener('storage',onSt)}catch(e){}}
+  return{ok:!!bc||ls,post(m){try{if(bc)bc.postMessage(m);else if(ls)localStorage.setItem(key,JSON.stringify({m,r:Math.random()}))}catch(e){}},close(){try{bc&&bc.close()}catch(e){}removeEventListener('storage',onSt)}};
+}
+let peerP=null;
+function loadPeer(){
+  if(window.Peer)return Promise.resolve(true);
+  if(typeof RTCPeerConnection==='undefined')return Promise.resolve(false);
+  if(peerP)return peerP;
+  peerP=new Promise(res=>{const s=document.createElement('script');s.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';s.onload=()=>res(!!window.Peer);s.onerror=()=>{peerP=null;res(false)};document.head.appendChild(s);setTimeout(()=>res(!!window.Peer),9000)});
+  return peerP;
+}
+function netSend(m){
+  m=Object.assign({},m,{from:NET.role,id:NET.myId,to:NET.role==='host'?NET.guestId:undefined});
+  if(NET.kind==='p2p'&&NET.conn){try{NET.conn.send(JSON.stringify(m))}catch(e){}}
+  else if(NET.kind==='local'&&NET.local)NET.local.post(m);
+}
+const parse=d=>typeof d==='string'?JSON.parse(d):d;
+function status(el,txt,st){$(el).innerHTML=`<i class="dot ${st||''}"></i><span>${esc(txt)}</span>`}
+function openLobby(){
+  if(NET.role){netReset()}S=null;
+  $('#oName').value=CFG.names[0]||'';$('#roomBox').hidden=true;$('#hostStatus').innerHTML='';$('#joinStatus').innerHTML='';$('#createBtn').disabled=false;$('#joinBtn').disabled=false;
+  $('#topInfo').textContent=MODE_LBL.online;show('lobby');
+}
+function lobbyName(){const n=$('#oName').value.trim()||'لاعب';NET.myName=n;CFG.names[0]=n;save('top10-cfg',{...CFG,mode:undefined});return n}
+async function createRoom(){
+  netReset();lobbyName();
+  Object.assign(NET,{role:'host',me:0,code:genCode(),myId:'h'+Math.random().toString(36).slice(2,8)});
+  const code=NET.code;
+  $('#roomBox').hidden=false;$('#roomCode').textContent=code;$('#joinBtn').disabled=true;
+  status('#hostStatus','جارٍ تجهيز الغرفة...','wait');
+  NET.local=openLocal(code,m=>{if(m&&m.from==='guest')hostRecv(m,'local',null)});
+  const ok=await loadPeer();if(NET.code!==code)return;
+  if(ok){try{
+    const peer=new Peer('top10ar-'+code.toLowerCase(),{debug:0});NET.peer=peer;
+    peer.on('open',()=>{if(!NET.kind)status('#hostStatus','الغرفة جاهزة عبر الإنترنت. بانتظار انضمام صديقك...','wait')});
+    peer.on('connection',c=>{c.on('data',d=>{try{hostRecv(parse(d),'p2p',c)}catch(e){}});c.on('close',()=>{if(NET.conn===c)lost()})});
+    peer.on('error',()=>{if(!NET.kind)status('#hostStatus',NET.local.ok?'تعذر الاتصال عبر الإنترنت؛ الغرفة تعمل محلياً: افتح اللعبة في تبويب آخر وانضم بالكود.':'تعذر فتح الغرفة في هذه البيئة.','wait')});
+  }catch(e){}}
+  if(!ok&&!NET.kind)status('#hostStatus',NET.local.ok?'وضع محلي: افتح اللعبة في تبويب آخر من هذا المتصفح وانضم بالكود.':'لا يتوفر اتصال في هذه البيئة. افتح الملف مباشرة في المتصفح.','wait');
+}
+function hostRecv(m,via,c){
+  if(m.t==='hello'){
+    if(NET.guestId&&NET.guestId!==m.id){if(via==='p2p'&&c)c.on('open',()=>{});try{c&&c.send(JSON.stringify({t:'busy',to:m.id,from:'host'}))}catch(e){}return}
+    if(NET.kind&&NET.guestId===m.id&&via!==NET.kind)return;
+    NET.guestId=m.id;NET.kind=via;NET.conn=c;NET.guestName=String(m.name||'الضيف').slice(0,16);
+    netSend({t:'welcome',host:NET.myName});
+    toast(`${NET.guestName} انضم للغرفة!`,'ok');SFX.start();
+    if(S)sync();else openSetup('online');
+    return;
+  }
+  if(m.id!==NET.guestId)return;
+  if(m.t==='act'&&S){apply(m.a,1);sync()}
+  if(m.t==='bye')lost();
+}
+async function joinRoom(){
+  const code=$('#joinCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(code.length!==5){status('#joinStatus','اكتب كوداً من 5 رموز','');return}
+  netReset();lobbyName();
+  Object.assign(NET,{role:'guest',me:1,code,myId:'g'+Math.random().toString(36).slice(2,8)});
+  $('#createBtn').disabled=true;status('#joinStatus','جارٍ البحث عن الغرفة...','wait');
+  const hello={t:'hello',from:'guest',id:NET.myId,name:NET.myName};
+  NET.local=openLocal(code,m=>{if(m&&m.from==='host'&&(!m.to||m.to===NET.myId))guestRecv(m,'local',null)});
+  NET.local.post(hello);setTimeout(()=>{if(!NET.kind&&NET.local)NET.local.post(hello)},800);
+  NET.joinT=setTimeout(()=>{if(!NET.kind&&NET.code===code){status('#joinStatus','لم يتم العثور على الغرفة. تأكد من الكود وأن المضيف ما زال في صفحة الغرفة.','');$('#createBtn').disabled=false}},14000);
+  const ok=await loadPeer();if(NET.code!==code||NET.kind)return;
+  if(ok){try{
+    const peer=new Peer({debug:0});NET.peer=peer;
+    peer.on('open',()=>{const c=peer.connect('top10ar-'+code.toLowerCase(),{reliable:true});
+      c.on('open',()=>c.send(JSON.stringify(hello)));
+      c.on('data',d=>{try{guestRecv(parse(d),'p2p',c)}catch(e){}});
+      c.on('close',()=>{if(NET.conn===c)lost()})});
+    peer.on('error',()=>{});
+  }catch(e){}}
+}
+function guestRecv(m,via,c){
+  if(m.t==='busy'){status('#joinStatus','الغرفة ممتلئة.','');return}
+  if(m.t==='welcome'){if(NET.kind)return;NET.kind=via;NET.conn=c;clearTimeout(NET.joinT);
+    status('#joinStatus',`تم الاتصال${via==='p2p'?' عبر الإنترنت':' محلياً'}! بانتظار ${m.host||'المضيف'} لإعداد المباراة...`,'ok');SFX.start();return}
+  if(!NET.kind||via!==NET.kind)return;
+  if(m.t==='state'){
+    S=m.s;
+    if(!S){builtKey='';show('lobby');status('#joinStatus','المضيف يعدّل الجولات... انتظر قليلاً','wait');return}
+    if(S.phase==='final'&&!$('#final').classList.contains('on')){renderFinal();fx();return}
+    if(S.phase!=='final')render();
+  }
+  if(m.t==='bye')lost();
+}
+function lost(){toast('انقطع الاتصال بالخصم','bad');NET.kind=null;if(S)render()}
+$('#createBtn').addEventListener('click',createRoom);
+$('#joinBtn').addEventListener('click',joinRoom);
+$('#joinCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom()});
+$('#copyBtn').addEventListener('click',()=>{try{navigator.clipboard.writeText(NET.code).then(()=>toast('تم نسخ الكود','ok'),()=>toast('انسخ الكود يدوياً: '+NET.code,'warn'))}catch(e){toast('انسخ الكود يدوياً: '+NET.code,'warn')}});
+addEventListener('pagehide',()=>{if(NET.role)netSend({t:'bye'})});
+
+sndUI();
+})();
+</script>
+</body>
+</html>
