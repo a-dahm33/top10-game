@@ -109,6 +109,9 @@ select{appearance:none;-webkit-appearance:none;padding-left:40px;cursor:pointer;
 .pl.act{border-color:var(--pc,var(--gold));box-shadow:0 0 0 3px rgba(255,255,255,.12),0 0 22px var(--pc,var(--gold))}
 .pl.off{opacity:.45}
 .players{flex-wrap:wrap}.pl{min-width:112px}
+.pxs{display:flex;gap:3px;margin-top:4px}
+.pxs i{font-style:normal;font-size:11px;font-weight:900;width:18px;height:18px;display:grid;place-items:center;border-radius:4px;border:1.5px solid rgba(255,80,100,.35);color:rgba(255,255,255,.2)}
+.pxs i.on{background:#d4203d;border-color:#ff8a98;color:#fff}
 .players.many .pl{padding:6px 10px}.players.many .sc{font-size:20px}.players.many small{font-size:12px}
 .plist{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .plist:empty{display:none}
@@ -256,7 +259,7 @@ select{appearance:none;-webkit-appearance:none;padding-left:40px;cursor:pointer;
       <p class="lead">عشر إجابات مخفية خلف لوحات ذهبية، خمسة أخطاء فقط، وعقارب الساعة لا تنتظر. اختر طريقة اللعب:</p>
       <div class="modes">
         <button class="mode frame" data-mode="solo"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#061553" stroke="#f3c552" stroke-width="2"/><circle cx="28" cy="22" r="8" fill="#f3c552"/><path d="M14 44c2-9 8-13 14-13s12 4 14 13" fill="#f3c552"/></svg><b>فردي</b><span>اكشف القائمة وحدك ضد الوقت والأخطاء الخمسة، مع تلميحين في كل جولة.</span></button>
-        <button class="mode frame" data-mode="online"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#061553" stroke="#f3c552" stroke-width="2"/><circle cx="28" cy="28" r="15" fill="none" stroke="#5ad1ff" stroke-width="2.5"/><path d="M13 28h30M28 13c-6 8-6 22 0 30M28 13c6 8 6 22 0 30" fill="none" stroke="#5ad1ff" stroke-width="2"/><circle cx="43" cy="16" r="5" fill="#f3c552"/></svg><b>أونلاين مع الأصدقاء</b><span>أنشئ غرفة بكود قصير وادعُ حتى 5 أصدقاء؛ تتناوبون على التخمين والنتائج تتزامن فوراً.</span></button>
+        <button class="mode frame" data-mode="online"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#061553" stroke="#f3c552" stroke-width="2"/><circle cx="28" cy="28" r="15" fill="none" stroke="#5ad1ff" stroke-width="2.5"/><path d="M13 28h30M28 13c-6 8-6 22 0 30M28 13c6 8 6 22 0 30" fill="none" stroke="#5ad1ff" stroke-width="2"/><circle cx="43" cy="16" r="5" fill="#f3c552"/></svg><b>أونلاين مع الأصدقاء</b><span>أنشئ غرفة بكود قصير وادعُ حتى 5 أصدقاء: أدوار على لوحة واحدة، أو كل لاعب لوحته.</span></button>
       </div>
       <div class="stats" id="stats"></div>
     </div>
@@ -266,7 +269,9 @@ select{appearance:none;-webkit-appearance:none;padding-left:40px;cursor:pointer;
     <ul>
       <li>لكل جولة قائمة مرتبة من 1 إلى 10. اكتب أي إجابة تظن أنها في القائمة.</li>
       <li>نقاط المركز تتصاعد: المركز الأول 10 نقاط، والعاشر 100 نقطة.</li>
-      <li>خمسة أخطاء تُنهي الجولة. إعادة إجابة مكشوفة أو خاطئة سابقاً لا تُحتسب خطأ.</li>
+      <li>في الفردي خمسة أخطاء تُنهي الجولة. في الأونلاين لكل لاعب أخطاؤه الخاصة (خطآن افتراضياً)، ومن يستنفدها يتوقف حتى تنتهي القائمة.</li>
+      <li>إعادة إجابة مكشوفة أو خاطئة سابقاً لا تُحتسب خطأ.</li>
+      <li>في الأونلاين نمطان: أدوار بالتسلسل على لوحة واحدة، أو كل لاعب يحل القائمة على لوحته في الوقت نفسه.</li>
       <li>المحرك يقبل العربية والإنجليزية والأسماء الشائعة، ويتسامح مع التشكيل والهمزات و"ال" والأخطاء الإملائية البسيطة.</li>
     </ul>
   </details>
@@ -279,9 +284,10 @@ select{appearance:none;-webkit-appearance:none;padding-left:40px;cursor:pointer;
       <h3>اللاعبون والوقت</h3>
       <label class="fld" id="p1w"><span id="p1l">اسم اللاعب</span><input type="text" id="p1" maxlength="16" autocomplete="off"></label>
       <div class="fld" id="roomw"><span>اللاعبون في الغرفة <b class="codeS" id="roomCodeS"></b></span><div class="plist" id="roomList"></div></div>
+      <label class="fld" id="stw"><span>نمط اللعب</span><select id="st"><option value="shared">أدوار على لوحة واحدة</option><option value="boards">كل لاعب لوحته</option></select></label>
+      <label class="fld" id="mxw"><span>عدد الأخطاء لكل لاعب في القائمة</span><select id="mx"><option value="1">خطأ واحد</option><option value="2">خطآن</option><option value="3">3 أخطاء</option><option value="4">4 أخطاء</option><option value="5">5 أخطاء</option></select></label>
       <label class="fld" id="rtw"><span>وقت الجولة</span><select id="rt"><option value="60">60 ثانية</option><option value="90">90 ثانية</option><option value="120">دقيقتان</option><option value="180">3 دقائق</option></select></label>
       <label class="fld" id="ttw"><span>وقت كل دور</span><select id="tt"><option value="15">15 ثانية</option><option value="20">20 ثانية</option><option value="30">30 ثانية</option><option value="45">45 ثانية</option></select></label>
-      <label class="tog" id="kpw"><input type="checkbox" id="kp"><span>الإجابة الصحيحة تُبقي الدور مع نفس اللاعب</span></label>
       <p class="rules" id="suRules"></p>
     </div>
     <div class="panel frame">
@@ -503,8 +509,11 @@ $('#stats').innerHTML=`<span><b>${BANK.length}</b> قائمة</span><span><b>${C
 const MODE_LBL={solo:'فردي',online:'أونلاين مع الأصدقاء'};
 const MAXP=6;
 const PC=['#f3c552','#5ad1ff','#6ee7a0','#ff8fb1','#ffa95a','#b9a2ff'];
-const CFG=Object.assign({mode:'solo',names:[''],rounds:3,cats:['football','geo','anime'],roundTime:120,turnTime:30,keep:true},load('top10-cfg',{}));
+const CFG=Object.assign({mode:'solo',names:[''],rounds:3,cats:['football','geo','anime'],roundTime:120,turnTime:30,style:'shared',maxX:2},load('top10-cfg',{}));
 if(CFG.mode!=='online')CFG.mode='solo';
+if(CFG.style!=='boards')CFG.style='shared';
+CFG.maxX=Math.max(1,Math.min(5,CFG.maxX|0||2));
+const xWord=n=>n===1?'خطأ واحد':n===2?'خطآن':`${n} أخطاء`;
 function fixCats(){
   CFG.rounds=Math.max(1,Math.min(10,CFG.rounds|0||3));
   CFG.cats=(CFG.cats||[]).filter(c=>CATS[c]).slice(0,CFG.rounds);
@@ -517,15 +526,19 @@ function openSetup(mode){
   $('#suMode').textContent='الوضع: '+MODE_LBL[CFG.mode];
   $('#p1w').hidden=on;$('#p1').value=CFG.names[0]||'';
   $('#roomw').hidden=!on;
-  $('#rtw').hidden=on;$('#ttw').hidden=!on;$('#kpw').hidden=!on;
-  $('#rt').value=String(CFG.roundTime);$('#tt').value=String(CFG.turnTime);$('#kp').checked=!!CFG.keep;
-  renderRounds();rulesText();roomUI();show('setup');
+  $('#stw').hidden=!on;$('#mxw').hidden=!on;$('#st').value=CFG.style;$('#mx').value=String(CFG.maxX);
+  $('#rt').value=String(CFG.roundTime);$('#tt').value=String(CFG.turnTime);
+  timesUI();renderRounds();rulesText();roomUI();show('setup');
   $('#topInfo').textContent=MODE_LBL[CFG.mode];
 }
+function timesUI(){const sh=CFG.mode==='online'&&CFG.style==='shared';$('#rtw').hidden=sh;$('#ttw').hidden=!sh}
 function rulesText(){
+  const x=xWord(CFG.maxX);
   $('#suRules').textContent=CFG.mode==='solo'
    ?'اكشف أكبر عدد من الإجابات قبل نفاد الوقت أو الأخطاء الخمسة. المركز الأول 10 نقاط ويتصاعد حتى 100 للعاشر. لديك تلميحان في كل جولة (−5 نقاط لكل تلميح)، وكشف القائمة كاملة يمنحك +50.'
-   :`يتناوب اللاعبون على التخمين بالترتيب. الإجابة الصحيحة تضيف نقاط مركزها لصاحبها ${CFG.keep?'وتُبقي الدور معه':'وتنقل الدور للاعب التالي'}. الإجابة الخاطئة أو انتهاء وقت الدور تستهلك خطأً من الأخطاء الخمسة المشتركة وتنقل الدور. لكل لاعب تلميح واحد في الجولة (−5 نقاط).`;
+   :CFG.style==='shared'
+   ?`لوحة واحدة للجميع، ويتناوب اللاعبون على التخمين بالترتيب، ولا يجيب أحد مرتين متتاليتين حتى عند الانتقال لقائمة جديدة. الإجابة الصحيحة تضيف نقاط مركزها لصاحبها. لكل لاعب ${x} في كل قائمة، وانتهاء وقت الدور يُحتسب خطأ؛ من يستنفد أخطاءه يتوقف عن الإجابة حتى تنتهي القائمة. لكل لاعب تلميح واحد (−5 نقاط).`
+   :`كل لاعب يحل القائمة نفسها على لوحته الخاصة في الوقت نفسه، ولا يرى إجابات الآخرين. لكل لاعب ${x} في كل قائمة؛ من يستنفدها يتوقف حتى تنتهي الجولة. كشف القائمة كاملة يمنح +50، وتنتهي الجولة بانتهاء الوقت أو عندما ينهي الجميع. لكل لاعب تلميح واحد (−5 نقاط).`;
 }
 function renderRounds(){
   $('#rCount').textContent=CFG.rounds;
@@ -545,9 +558,10 @@ $('#rRows').addEventListener('change',e=>{const r=e.target.dataset.r;if(r!=null)
 $('#rMinus').addEventListener('click',()=>{if(CFG.rounds>1){CFG.rounds--;fixCats();renderRounds()}});
 $('#rPlus').addEventListener('click',()=>{if(CFG.rounds<10){CFG.rounds++;fixCats();renderRounds()}});
 $('#rRand').addEventListener('click',()=>{randomFill();renderRounds();toast('تم توزيع التصنيفات عشوائياً','ok')});
-$('#kp').addEventListener('change',()=>{CFG.keep=$('#kp').checked;rulesText()});
+$('#st').addEventListener('change',()=>{CFG.style=$('#st').value;timesUI();rulesText()});
+$('#mx').addEventListener('change',()=>{CFG.maxX=+$('#mx').value;rulesText()});
 $('#startBtn').addEventListener('click',()=>{
-  CFG.roundTime=+$('#rt').value;CFG.turnTime=+$('#tt').value;CFG.keep=$('#kp').checked;
+  CFG.roundTime=+$('#rt').value;CFG.turnTime=+$('#tt').value;CFG.style=$('#st').value;CFG.maxX=+$('#mx').value;
   if(CFG.mode==='solo')CFG.names[0]=$('#p1').value.trim();
   save('top10-cfg',{...CFG,mode:undefined});
   if(CFG.mode==='online'&&activeGuests()<1){toast('لا يوجد لاعبون في الغرفة بعد','bad');return}
@@ -557,8 +571,10 @@ document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{ac
 
 /* ===== المحرك (السلطة: الجهاز المحلي أو مضيف الغرفة) ===== */
 let S=null,lastEv=0,builtKey='',lastTick=-1,lastTurn=-1;
-const PTS=i=>(i+1)*10,HINT=5,BONUS=50,MAXX=5;
-function ev(k,x){S.ev=Object.assign({n:(S.ev?S.ev.n:0)+1,k},x||{})}
+const PTS=i=>(i+1)*10,HINT=5,BONUS=50;
+// أحداث متتالية في الحركة نفسها (مثل خطأ ثم نهاية الجولة) تُحفظ كلها حتى لا يضيع أي منها
+function ev(k,x){S.evn=(S.evn||0)+1;S.evq=[...(S.evq||[]),Object.assign({n:S.evn,k},x||{})].slice(-6)}
+let evMatch='';
 function myIdx(){return !S?-1:S.mode==='online'?S.players.findIndex(p=>p.id===NET.myId):0}
 function pickPlan(cats){
   const recent=load('top10-recent',[]),used=new Set();
@@ -568,58 +584,66 @@ function startMatch(){
   const on=CFG.mode==='online';
   if(on)NET.guests.forEach((g,id)=>{if(g.gone)NET.guests.delete(id)});
   const pl=on?[{id:NET.myId,name:NET.myName||'المضيف'},...[...NET.guests.values()].map(g=>({id:g.id,name:g.name}))]:[{id:'solo',name:CFG.names[0]||'المتسابق'}];
-  S={id:Math.random().toString(36).slice(2,8),mode:CFG.mode,players:pl.map(p=>({id:p.id,name:p.name,total:0,found:0,off:false})),cats:[...CFG.cats],plan:pickPlan(CFG.cats),
-     roundTime:CFG.roundTime,turnTime:CFG.turnTime,keep:CFG.keep,rs:[],r:0,ev:null};
+  const style=on?CFG.style:'solo';
+  S={id:Math.random().toString(36).slice(2,8),mode:CFG.mode,style,players:pl.map(p=>({id:p.id,name:p.name,total:0,found:0,off:false})),cats:[...CFG.cats],plan:pickPlan(CFG.cats),
+     roundTime:CFG.roundTime,turnTime:CFG.turnTime,maxX:on?CFG.maxX:5,rs:[],r:0,evq:[],evn:0,turn:0,last:-1};
   startRound(0);sync();
 }
+/* style: solo (لاعب واحد) | shared (لوحة واحدة بالأدوار) | boards (لوحة لكل لاعب) */
+const isShared=()=>S.style==='shared';
+const bOf=p=>isShared()?0:p;
+const isOut=p=>S.xs[p]>=S.maxX;
+const isFull=p=>S.rev[bOf(p)].every(v=>v!=null);
+const canPlay=p=>!!S.players[p]&&!S.players[p].off&&!isOut(p)&&!isFull(p);
 function startRound(r){
-  const n=S.players.length;
-  Object.assign(S,{r,phase:'play',rev:Array(10).fill(null),hint:Array(10).fill(0),strikes:0,wrong:[],why:'',bonus:false,
-    hintsLeft:n>1?Array(n).fill(1):[2],turn:r%n,timeLeft:n>1?S.turnTime:S.roundTime});
-  if(S.players[S.turn].off)passTurn();
-  S.rs[r]=S.players.map(()=>0);ev('round');
+  const n=S.players.length,nb=isShared()?1:n;
+  Object.assign(S,{r,phase:'play',why:'',
+    rev:Array.from({length:nb},()=>Array(10).fill(null)),hint:Array.from({length:nb},()=>Array(10).fill(0)),wrong:Array.from({length:nb},()=>[]),
+    xs:Array(n).fill(0),hintsLeft:Array(n).fill(S.style==='solo'?2:1),timeLeft:isShared()?S.turnTime:S.roundTime});
+  S.rs[r]=S.players.map(()=>0);
+  // الدور يكمل التسلسل من آخر من أجاب في القائمة السابقة، فلا يجيب أحد مرتين متتاليتين
+  if(isShared()){S.turn=S.last<0?n-1:S.last;nextTurn()}
+  ev('round');
 }
-function passTurn(){const n=S.players.length;let t=S.turn;for(let k=0;k<n;k++){t=(t+1)%n;if(!S.players[t].off)break}S.turn=t;S.timeLeft=S.turnTime}
-function endRound(why){
-  S.phase='roundEnd';S.why=why;
-  if(why==='all'&&S.players.length===1){S.rs[S.r][0]+=BONUS;S.players[0].total+=BONUS;S.bonus=true}
-  ev('end',{why});
-}
+function nextTurn(){const n=S.players.length;for(let k=1;k<=n;k++){const t=(S.turn+k)%n;if(canPlay(t)){S.turn=t;S.timeLeft=S.turnTime;return true}}return false}
+function endRound(why){S.phase='roundEnd';S.why=why;ev('end',{why})}
 function addPts(p,v){S.rs[S.r][p]+=v;S.players[p].total+=v}
+function checkBoardsEnd(){if(!isShared()&&S.players.every((_,q)=>!canPlay(q)))endRound(S.style==='solo'?(isFull(0)?'all':'x'):'done')}
 function apply(a,from){
   if(!S)return;
   if(a.t==='next'){if(S.phase!=='roundEnd')return;if(S.r+1<S.plan.length)startRound(S.r+1);else{S.phase='final';ev('final');save('top10-recent',[...S.plan,...load('top10-recent',[])].slice(0,16))}return}
   if(S.phase!=='play')return;
-  const multi=S.players.length>1;
+  const sh=isShared();
   if(a.t==='tick'){
     S.timeLeft--;
-    if(S.timeLeft<=0){if(!multi)return endRound('time');S.strikes++;ev('time',{p:S.turn});if(S.strikes>=MAXX)return endRound('x');passTurn()}
+    if(S.timeLeft>0)return;
+    if(!sh)return endRound('time');
+    const p=S.turn;S.xs[p]++;S.last=p;ev('time',{p,out:isOut(p)});
+    if(!nextTurn())endRound('x');
     return;
   }
-  if(multi&&from!==S.turn)return;
-  const p=multi?S.turn:0;
-  if(a.t==='giveup'){if(!multi)endRound('give');return}
+  if(from==null||!canPlay(from)||(sh&&from!==S.turn))return;
+  const p=from,b=bOf(p);
+  if(a.t==='giveup'){if(S.style==='solo')endRound('give');return}
   if(a.t==='hint'){
     if(S.hintsLeft[p]<=0)return;
-    const c=S.rev.map((v,i)=>v==null&&!S.hint[i]?i:-1).filter(i=>i>=0);if(!c.length)return;
-    const i=c[Math.random()*c.length|0];S.hint[i]=1;S.hintsLeft[p]--;addPts(p,-HINT);ev('hint',{i,p});return;
+    const c=S.rev[b].map((v,i)=>v==null&&!S.hint[b][i]?i:-1).filter(i=>i>=0);if(!c.length)return;
+    const i=c[Math.random()*c.length|0];S.hint[b][i]=1;S.hintsLeft[p]--;addPts(p,-HINT);ev('hint',{i,p});return;
   }
-  if(a.t==='guess'){
-    const text=String(a.text||'').slice(0,60);
-    const m=match(BYID[S.plan[S.r]],S.rev,text);
-    if(m.k==='empty')return;
-    if(m.k==='ok'){
-      S.rev[m.i]=p;addPts(p,PTS(m.i));S.players[p].found++;ev('ok',{i:m.i,p,pts:PTS(m.i)});
-      if(S.rev.every(v=>v!=null))return endRound('all');
-      if(multi){if(S.keep)S.timeLeft=S.turnTime;else passTurn()}
-      return;
-    }
-    if(m.k==='dup'){ev('dup',{i:m.i});return}
-    if(S.wrong.includes(m.q)){ev('rep',{txt:text});return}
-    S.wrong.push(m.q);S.strikes++;ev('bad',{p,txt:text});
-    if(S.strikes>=MAXX)return endRound('x');
-    if(multi)passTurn();
-  }
+  if(a.t!=='guess')return;
+  const text=String(a.text||'').slice(0,60);
+  const m=match(BYID[S.plan[S.r]],S.rev[b],text);
+  if(m.k==='empty')return;
+  if(m.k==='dup'){ev('dup',{i:m.i,p});return}
+  if(m.k==='bad'&&S.wrong[b].includes(m.q)){ev('rep',{txt:text,p});return}
+  S.last=p;
+  if(m.k==='ok'){
+    S.rev[b][m.i]=p;addPts(p,PTS(m.i));S.players[p].found++;
+    const full=!sh&&isFull(p);if(full)addPts(p,BONUS);
+    ev('ok',{i:m.i,p,pts:PTS(m.i),full});
+  }else{S.wrong[b].push(m.q);S.xs[p]++;ev('bad',{p,txt:text,out:isOut(p)})}
+  if(sh){if(isFull(0))return endRound('all');if(!nextTurn())endRound('x');return}
+  checkBoardsEnd();
 }
 function authoritative(){return S&&(S.mode!=='online'||NET.role==='host')}
 function dispatch(a){
@@ -635,49 +659,59 @@ setInterval(()=>{
 },1000);
 
 /* ===== العرض ===== */
-const WHY={all:'كُشفت القائمة كاملة!',x:'استُنفدت الأخطاء الخمسة',time:'انتهى وقت الجولة',give:'أنهيت الجولة'};
+function whyText(){return {all:'كُشفت القائمة كاملة!',x:S.style==='solo'?'استُنفدت الأخطاء الخمسة':'استنفد جميع اللاعبين أخطاءهم',time:'انتهى وقت الجولة',give:'أنهيت الجولة',done:'انتهى جميع اللاعبين من القائمة'}[S.why]||''}
 function hintStr(name){const n=name.replace(/\s*\(.*?\)\s*/g,'').trim().replace(/^ال(?=\S{2})/,'');const c=n.replace(/\s/g,'').length;const w=n.split(/\s+/).length;return `${n[0]}${'ـ'.repeat(2)} · ${c} ${c>=3&&c<=10?'أحرف':'حرفاً'}${w>1?` · ${w} كلمات`:''}`}
 function buildBoard(){
   const l=BYID[S.plan[S.r]];
   $('#board').innerHTML=l.d.map((_,i)=>`<div class="card" id="c${i}"><div class="inner"><div class="face front"><b class="num">${i+1}</b><span class="q">؟ ؟ ؟</span><em class="pts">${PTS(i)}</em></div><div class="face back"><b class="num">${i+1}</b><span class="ans"></span><em class="pts">+${PTS(i)}</em><small class="who"></small></div></div></div>`).join('');
   $('#gCat').textContent=CATS[l.c];$('#gTitle').textContent=l.t;$('#gNote').textContent=l.n;
-  $('#gX').innerHTML=Array.from({length:MAXX},()=>'<span class="x">✕</span>').join('');
+  $('#gX').innerHTML=Array.from({length:S.maxX},()=>'<span class="x">✕</span>').join('');
 }
 function render(){
   if(!S)return;
   if(S.phase==='final'){if(!$('#final').classList.contains('on'))renderFinal();fx();return}
   if(!$('#game').classList.contains('on'))show('game');
   const key=S.id+'-'+S.r;if(key!==builtKey){builtKey=key;buildBoard()}
-  const l=BYID[S.plan[S.r]],multi=S.players.length>1,on=S.mode==='online',play=S.phase==='play',me=myIdx();
+  const l=BYID[S.plan[S.r]],multi=S.players.length>1,on=S.mode==='online',play=S.phase==='play',me=Math.max(0,myIdx()),sh=isShared();
+  const board=S.rev[bOf(me)],hints=S.hint[bOf(me)];
   $('#gRound').textContent=`الجولة ${S.r+1}/${S.plan.length}`;
-  $('#topInfo').textContent=`${MODE_LBL[S.mode]} · ${CATS[l.c]}`;
+  $('#topInfo').textContent=`${MODE_LBL[S.mode]}${S.style==='boards'?' · كل لاعب لوحته':''} · ${CATS[l.c]}`;
   l.d.forEach((name,i)=>{
-    const c=$('#c'+i),who=S.rev[i],open=who!=null||!play;
+    const c=$('#c'+i),who=board[i],open=who!=null||!play;
     c.classList.toggle('open',open);c.classList.toggle('missed',who==null&&!play);
     c.querySelector('.ans').textContent=open?name:'';
     c.querySelector('.back .pts').textContent=who==null?PTS(i):'+'+PTS(i);
-    const w=c.querySelector('.who');w.textContent=multi&&who!=null?S.players[who].name:'';w.hidden=!(multi&&who!=null);if(who!=null)w.style.setProperty('--pc',PC[who%PC.length]);
-    const q=c.querySelector('.q');q.textContent=S.hint[i]&&!open?hintStr(name):'؟ ؟ ؟';q.classList.toggle('h',!!S.hint[i]);
+    const tag=sh&&multi&&who!=null;const w=c.querySelector('.who');w.textContent=tag?S.players[who].name:'';w.hidden=!tag;if(tag)w.style.setProperty('--pc',PC[who%PC.length]);
+    const q=c.querySelector('.q');q.textContent=hints[i]&&!open?hintStr(name):'؟ ؟ ؟';q.classList.toggle('h',!!hints[i]);
   });
-  document.querySelectorAll('#gX .x').forEach((x,i)=>x.classList.toggle('on',i<S.strikes));
+  document.querySelectorAll('#gX .x').forEach((x,i)=>x.classList.toggle('on',i<S.xs[me]));
+  $('#gX').setAttribute('aria-label',`أخطاؤك ${S.xs[me]} من ${S.maxX}`);
   const gp=$('#gPlayers');gp.classList.toggle('many',S.players.length>3);
-  gp.innerHTML=S.players.map((p,i)=>`<div class="pl${multi&&play&&S.turn===i?' act':''}${p.off?' off':''}" style="--pc:${PC[i%PC.length]}"><span class="nm">${esc(p.name)}${on&&me===i?' <em>(أنت)</em>':''}${p.off?' <em>(غادر)</em>':''}</span><b class="sc">${p.total}</b><small>الجولة: ${S.rs[S.r][i]} · تلميح ${S.hintsLeft[i]}</small></div>`).join('');
-  const tot=multi?S.turnTime:S.roundTime,tl=Math.max(0,S.timeLeft);
-  $('#gTime').textContent=tl;$('#gTimeL').textContent=multi?'وقت الدور':'وقت الجولة';
+  gp.innerHTML=S.players.map((p,i)=>{
+    const out=isOut(i),full=!sh&&isFull(i);
+    const tagTxt=p.off?'غادر':play&&out?'خرج':play&&full&&multi?'أكمل':'';
+    const line=!multi?`الجولة: ${S.rs[S.r][i]} · تلميح ${S.hintsLeft[i]}`:sh?`الجولة: ${S.rs[S.r][i]}`:`كشف ${S.rev[i].filter(v=>v!=null).length}/10 · الجولة: ${S.rs[S.r][i]}`;
+    const marks=multi?`<span class="pxs" aria-label="أخطاء ${S.xs[i]} من ${S.maxX}">${Array.from({length:S.maxX},(_,k)=>`<i${k<S.xs[i]?' class="on"':''}>✕</i>`).join('')}</span>`:'';
+    return `<div class="pl${sh&&play&&S.turn===i?' act':''}${p.off||(play&&out)?' off':''}" style="--pc:${PC[i%PC.length]}"><span class="nm">${esc(p.name)}${on&&me===i?' <em>(أنت)</em>':''}${tagTxt?` <em>(${tagTxt})</em>`:''}</span><b class="sc">${p.total}</b><small>${line}</small>${marks}</div>`;
+  }).join('');
+  const tot=sh?S.turnTime:S.roundTime,tl=Math.max(0,S.timeLeft);
+  $('#gTime').textContent=tl;$('#gTimeL').textContent=sh?'وقت الدور':'وقت الجولة';
   $('#gArc').style.strokeDashoffset=String(119.4*(1-tl/tot));
   $('#gTimer').classList.toggle('low',play&&tl<=5);
-  const myTurn=play&&(!multi||S.turn===me);
-  if(play&&tl<=5&&tl!==lastTick&&myTurn){SFX.tick()}lastTick=tl;
-  const tn=$('#gTurn');
-  if(multi&&play){tn.innerHTML=myTurn?'دورك الآن! اكتب إجابتك':`دور <b style="color:${PC[S.turn%PC.length]}">${esc(S.players[S.turn].name)}</b>... انتظر`;tn.className='turn';
-    if(lastTurn!==S.turn){void tn.offsetWidth;tn.classList.add('flash');if(myTurn&&!isTouch)setTimeout(()=>$('#gIn').focus(),50)}}
-  else{tn.innerHTML=play?`كُشفت <b>${S.rev.filter(v=>v!=null).length}</b> من 10`:'';tn.className='turn'}
+  const canAct=play&&canPlay(me)&&(!sh||S.turn===me);
+  if(play&&tl<=5&&tl!==lastTick&&canAct){SFX.tick()}lastTick=tl;
+  const tn=$('#gTurn');tn.className='turn';
+  if(!play)tn.innerHTML='';
+  else if(multi&&isOut(me))tn.innerHTML=`استنفدت أخطاءك، انتظر حتى تنتهي ${sh?'القائمة':'الجولة'}`;
+  else if(multi&&!sh&&isFull(me))tn.innerHTML='أكملت القائمة! انتظر بقية اللاعبين';
+  else if(sh&&multi){tn.innerHTML=canAct?'دورك الآن! اكتب إجابتك':`دور <b style="color:${PC[S.turn%PC.length]}">${esc(S.players[S.turn].name)}</b>... انتظر`;
+    if(lastTurn!==S.turn){void tn.offsetWidth;tn.classList.add('flash');if(canAct&&!isTouch)setTimeout(()=>$('#gIn').focus(),50)}}
+  else tn.innerHTML=`كُشفت <b>${board.filter(v=>v!=null).length}</b> من 10`;
   lastTurn=S.turn;
-  const inp=$('#gIn');inp.disabled=!myTurn;$('#gSend').disabled=!myTurn;
-  inp.placeholder=myTurn?'اكتب إجابتك...':(play?'انتظر دورك...':'انتهت الجولة');
-  const hp=multi?S.turn:0;
-  $('#gHint').textContent=`تلميح (${S.hintsLeft[hp]}) −${HINT}`;$('#gHint').disabled=!myTurn||S.hintsLeft[hp]<=0;
-  $('#gGive').hidden=multi;$('#gGive').disabled=!play;
+  const inp=$('#gIn');inp.disabled=!canAct;$('#gSend').disabled=!canAct;
+  inp.placeholder=canAct?'اكتب إجابتك...':!play?'انتهت الجولة':sh&&canPlay(me)?'انتظر دورك...':'توقفت عن الإجابة في هذه القائمة';
+  $('#gHint').textContent=`تلميح (${S.hintsLeft[me]}) −${HINT}`;$('#gHint').disabled=!canAct||S.hintsLeft[me]<=0;
+  $('#gGive').hidden=S.style!=='solo';$('#gGive').disabled=!play;
   $('#gNet').innerHTML=on?netLabel():'';
   renderSummary();fx();
 }
@@ -685,31 +719,45 @@ function netLabel(){
   if(NET.role==='host')return `<i class="dot ok"></i>الغرفة ${esc(NET.code)} · ${activeGuests()+1} لاعبين متصلين`;
   return `<i class="dot ${NET.kind?'ok':''}"></i>${NET.kind==='p2p'?'متصل عبر الإنترنت':NET.kind==='local'?'متصل محلياً':'غير متصل'} · ${esc(NET.code||'')}`;
 }
+const ansWord=n=>n===1?'إجابة صحيحة واحدة':n===2?'إجابتان صحيحتان':n>=3&&n<=10?`${n} إجابات صحيحة`:`${n} إجابة صحيحة`;
 function ranked(){return S.players.map((p,i)=>Object.assign({i},p)).sort((a,b)=>b.total-a.total)}
 function renderSummary(){
   const o=$('#sum');
   if(S.phase!=='roundEnd'){o.hidden=true;o.classList.remove('min');return}
-  const last=S.r+1>=S.plan.length,found=S.rev.filter(v=>v!=null).length;
+  const last=S.r+1>=S.plan.length,me=Math.max(0,myIdx()),found=S.rev[bOf(me)].filter(v=>v!=null).length;
   if(o.hidden){o.hidden=false;o.classList.remove('min');o.classList.add('late')}
   $('#sKick').textContent=`نهاية الجولة ${S.r+1} من ${S.plan.length}`;
-  $('#sHead').textContent=`كُشفت ${found} من 10`;
-  $('#sWhy').textContent=WHY[S.why]+(S.bonus?` مكافأة +${BONUS}`:'');
+  if(S.style==='boards'){
+    const rr=S.players.map((p,i)=>({p,i,v:S.rs[S.r][i]})).sort((a,b)=>b.v-a.v),win=rr.filter(x=>x.v===rr[0].v);
+    $('#sHead').textContent=win.length>1?'تعادل في هذه الجولة':`فائز الجولة: ${win[0].p.name}`;
+    $('#sWhy').textContent=`${whyText()} · كشفتَ ${found} من 10`;
+  }else{
+    $('#sHead').textContent=`كُشفت ${found} من 10`;
+    $('#sWhy').textContent=whyText()+(S.style==='solo'&&S.why==='all'?` مكافأة +${BONUS}`:'');
+  }
   $('#sRows').innerHTML=ranked().map(p=>`<div class="sr" style="--pc:${PC[p.i%PC.length]}"><b>${esc(p.name)}</b><span class="rp">${S.rs[S.r][p.i]>=0?'+':''}${S.rs[S.r][p.i]} هذه الجولة</span><span class="tt">${p.total}</span></div>`).join('');
   $('#sNext').textContent=last?'النتيجة النهائية':'الجولة التالية';
   $('#sMinT').textContent=`الجولة ${S.r+1}: ${ranked().map(p=>`${p.name} ${p.total}`).join(' · ')}`;
   $('#sWait').textContent=S.mode==='online'?'يمكن لأي لاعب الانتقال للجولة التالية.':'';
 }
 function fx(){
-  if(!S||!S.ev||S.ev.n===lastEv)return;lastEv=S.ev.n;const e=S.ev,P=S.players;
+  if(!S||!S.evq)return;
+  if(evMatch!==S.id){evMatch=S.id;lastEv=0}
+  for(const e of S.evq)if(e.n>lastEv){lastEv=e.n;fx1(e)}
+}
+function fx1(e){
+  const P=S.players,multi=P.length>1,me=Math.max(0,myIdx());
+  const mine=e.p==null||e.p===me,see=isShared()||mine;// في نمط «كل لاعب لوحته» لا يرى أحد إجابات غيره
   const card=i=>$('#c'+i);
   const flash=(i,cls)=>{const c=card(i);if(!c)return;c.classList.remove(cls);void c.offsetWidth;c.classList.add(cls);setTimeout(()=>c.classList.remove(cls),1600)};
+  const outMsg=e.out?(mine?(multi?' · استنفدت أخطاءك':''):` · ${P[e.p].name} خرج من هذه القائمة`):'';
   switch(e.k){
-    case 'ok':SFX.ok();flash(e.i,'flash');toast(`صحيح! +${e.pts}${P.length>1?' لـ '+P[e.p].name:''}`,'ok');break;
-    case 'bad':SFX.bad();{const b=$('#board');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}toast(`«${e.txt}» ليست في القائمة ✕`,'bad');break;
-    case 'dup':SFX.dup();flash(e.i,'ping');toast('هذه الإجابة مكشوفة مسبقاً، لن تُحتسب خطأً','warn');break;
-    case 'rep':SFX.dup();toast('جرّبت هذه الإجابة من قبل، لن تُحتسب خطأً','warn');break;
-    case 'hint':SFX.hint();flash(e.i,'ping');toast(`تلميح على المركز ${e.i+1} (−${HINT})`,'warn');break;
-    case 'time':SFX.bad();toast(`انتهى وقت ${P[e.p].name}! يُحتسب خطأ`,'bad');break;
+    case 'ok':if(see){SFX.ok();flash(e.i,'flash');toast(e.full?`أكملت القائمة! +${e.pts} ومكافأة +${BONUS}`:`صحيح! +${e.pts}${multi&&!mine?' لـ '+P[e.p].name:''}`,'ok')}else if(e.full)toast(`${P[e.p].name} أكمل القائمة كاملة!`,'warn');break;
+    case 'bad':if(see){SFX.bad();const b=$('#board');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');toast(`«${e.txt}» ليست في القائمة ✕${outMsg}`,'bad')}else if(e.out)toast(`${P[e.p].name} استنفد أخطاءه`,'warn');break;
+    case 'dup':if(see){SFX.dup();flash(e.i,'ping');toast('هذه الإجابة مكشوفة مسبقاً، لن تُحتسب خطأً','warn')}break;
+    case 'rep':if(see){SFX.dup();toast('هذه الإجابة جُرّبت من قبل، لن تُحتسب خطأً','warn')}break;
+    case 'hint':if(see){SFX.hint();flash(e.i,'ping');toast(`تلميح على المركز ${e.i+1} (−${HINT})`,'warn')}break;
+    case 'time':SFX.bad();toast(`انتهى وقت ${mine?'دورك':P[e.p].name}! يُحتسب خطأ${outMsg}`,'bad');break;
     case 'end':SFX.end(e.why==='all');break;
     case 'round':SFX.start();break;
     case 'final':SFX.end(true);break;
@@ -723,7 +771,7 @@ function renderFinal(){
     const R=ranked(),top=R[0].total,win=R.filter(p=>p.total===top);
     $('#fHead').textContent=win.length>1?'تعادل على القمة!':`الفائز: ${win[0].name}`;
     $('#fSub').textContent=win.length>1?`${win.map(p=>p.name).join(' و')} بـ ${top} نقطة`:`بفارق ${top-R[1].total} نقطة عن ${R[1].name}`;
-    $('#fPod').innerHTML=R.map((p,k)=>`<div class="pod${p.total===top?' win':''}" style="--pc:${PC[p.i%PC.length]}"><small>المركز ${k+1}</small><span>${esc(p.name)}${on&&me===p.i?' (أنت)':''}</span><b>${p.total}</b><small>${p.found} إجابة صحيحة</small></div>`).join('');
+    $('#fPod').innerHTML=R.map((p,k)=>`<div class="pod${p.total===top?' win':''}" style="--pc:${PC[p.i%PC.length]}"><small>المركز ${k+1}</small><span>${esc(p.name)}${on&&me===p.i?' (أنت)':''}</span><b>${p.total}</b><small>${ansWord(p.found)}</small></div>`).join('');
   }else{
     const max=S.plan.length*(550+BONUS),pc=Math.max(0,P[0].total)/max;
     const title=pc>=.8?'أسطورة الاستوديو':pc>=.55?'نجم المسابقة':pc>=.3?'متسابق واعد':'بداية الطريق';
@@ -862,7 +910,9 @@ function guestLeft(id){
   const g=NET.guests.get(id);if(!g||g.gone)return;
   const i=S?S.players.findIndex(p=>p.id===id):-1;
   if(i<0)NET.guests.delete(id);
-  else{g.gone=true;S.players[i].off=true;if(S.phase==='play'&&S.turn===i)passTurn();sync()}
+  else{g.gone=true;S.players[i].off=true;
+    if(S.phase==='play'){if(isShared()){if(S.turn===i&&!nextTurn())endRound('x')}else checkBoardsEnd()}
+    sync()}
   toast(`${g.name} غادر الغرفة`,'bad');pushRoster();
 }
 async function joinRoom(){
